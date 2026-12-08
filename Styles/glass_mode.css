@@ -11,8 +11,8 @@ html.pt-glass {
 	--pt-glass-tint: rgb(20 22 30 / 0.46);
 	--pt-glass-tint-solid: rgb(20 22 30 / 0.94);
 	--pt-glass-blur: 22px;
-	--pt-glass-inner: rgb(255 255 255 / 0.055);
-	--pt-glass-inner-dark: rgb(0 0 0 / 0.22);
+	--pt-glass-inner: rgb(255 255 255 / 0.075);
+	--pt-glass-inner-dark: rgb(4 8 14 / 0.26);
 }
 
 html.pt-glass body {
@@ -28,9 +28,9 @@ html.pt-glass body {
 	overflow: hidden;
 	background:
 		radial-gradient(60% 45% at 15% 10%, rgb(157 243 255 / 0.16), transparent 70%),
-		radial-gradient(55% 40% at 90% 30%, rgb(182 168 255 / 0.16), transparent 70%),
-		radial-gradient(60% 45% at 40% 95%, rgb(124 255 184 / 0.1), transparent 70%),
-		linear-gradient(#0a0c14, #06070b);
+		radial-gradient(55% 40% at 90% 30%, rgb(71 198 255 / 0.14), transparent 70%),
+		radial-gradient(60% 45% at 40% 95%, rgb(122 217 255 / 0.1), transparent 70%),
+		linear-gradient(#07121a, #04080c);
 }
 
 /* Velo sobre las burbujas: el texto que queda directo sobre el fondo se sigue leyendo bien. */
@@ -60,6 +60,24 @@ html.pt-glass .pt-gi {
 
 html.pt-glass .pt-gi-dark {
 	background-color: var(--pt-glass-inner-dark) !important;
+}
+
+/* Vidrio interno: borde de luz y brillo en diagonal. Especificidad (0,2,0) y sin !important, para que
+   los estados de las pantallas (.card.is-selected, :hover…) declarados después sigan ganando. */
+:where(html.pt-glass) .pt-gi-rim.pt-gi-rim {
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.16),
+		inset 0 0 0 1px rgb(255 255 255 / 0.075),
+		0 8px 22px -14px rgb(0 0 0 / 0.6);
+}
+
+:where(html.pt-glass) .pt-gi-sheen.pt-gi-sheen {
+	background-image: linear-gradient(
+		155deg,
+		rgb(255 255 255 / 0.1),
+		rgb(255 255 255 / 0.015) 45%,
+		rgb(157 243 255 / 0.055)
+	);
 }
 
 /* ── Barra superior, navegación y menú lateral ──
@@ -161,6 +179,111 @@ dialog.wgfx-expand.pt-sheet-panel .pt-sheet:focus {
 	outline: none;
 }
 
+/* El chat del dashboard también abre con glassExpand: alto fijo y fondo transparente. */
+dialog.wgfx-expand.pt-sheet-panel:has(.pt-chatbot-sheet) {
+	--wgfx-expand-width: 460px;
+}
+
+dialog.wgfx-expand.pt-sheet-panel .pt-sheet.pt-chatbot-sheet {
+	height: min(82dvh, 760px) !important;
+}
+
+html.pt-glass .pt-sheet.pt-chatbot-sheet .pt-sheet-content {
+	background: transparent !important;
+}
+
+/* El detalle de ejercicio usa una ventana ancha en escritorio. */
+@media (min-width: 768px) {
+	dialog.wgfx-expand.pt-sheet-panel:has(.pt-new-detail) {
+		--wgfx-expand-width: 900px;
+	}
+}
+
+/* ── Hojas propias de las pantallas → contenedor flotante glass ──
+   Las hojas inferiores (detalle del día, editores tipo tambor, hojas de alimentación, modales, reseña y
+   las ventanas clásicas de PTBottomSheet que no usan glassExpand) se vuelven el mismo panel flotante que
+   las novedades: centrado, de vidrio, y crece desde el punto tocado con una leve inclinación.
+   El punto tocado llega en --pt-tap-x/-y/-u/-v (ui_glass.js); como el panel está centrado, su borde
+   izquierdo es 50vw - 50% y el origen se calcula en CSS. */
+
+/* Fondos: sin backdrop-filter ni opacidad animada. Ambos convierten el fondo en "backdrop root", y el
+   vidrio del panel dejaría de ver la página. Se anima el color y se oculta con visibility. */
+html.pt-glass :is(.modal-sheet-backdrop, .ios-drum-modal-backdrop, .custom-sheet-backdrop, .glass-modal-backdrop, .pt-sheet-overlay, [id="pt-resena-overlay"]) {
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 16px !important;
+	opacity: 1 !important;
+	background: transparent !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	transition: background-color 0.3s ease, visibility 0.35s ease !important;
+}
+
+html.pt-glass :is(.modal-sheet-backdrop, .ios-drum-modal-backdrop, .custom-sheet-backdrop, .glass-modal-backdrop, .pt-sheet-overlay, [id="pt-resena-overlay"]):is(.is-open, .is-visible) {
+	background: rgb(4 6 10 / 0.5) !important;
+}
+
+/* Panel cerrado (y estado del que parte al abrirse). */
+html.pt-glass :is(.modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-sheet-overlay .pt-sheet, .pt-resena-card) {
+	width: min(500px, 100%) !important;
+	max-width: 500px !important;
+	max-height: calc(100dvh - 32px) !important;
+	margin: 0 !important;
+	border: 1px solid rgb(255 255 255 / 0.14) !important;
+	border-radius: 26px !important;
+	background-color: rgb(16 18 26 / 0.62) !important;
+	-webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+	backdrop-filter: blur(26px) saturate(170%) !important;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.22),
+		0 30px 80px -20px rgb(0 0 0 / 0.75) !important;
+	transform-origin:
+		calc(var(--pt-tap-x, 50vw) - 50vw + 50%)
+		calc(var(--pt-tap-y, 50vh) - 50vh + 50%) !important;
+	transform:
+		perspective(1100px)
+		rotateX(calc(var(--pt-tap-v, 0) * -12deg))
+		rotateY(calc(var(--pt-tap-u, 0) * 12deg))
+		scale(0.4) !important;
+	opacity: 0 !important;
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease !important;
+}
+
+/* Panel abierto: resorte con un pequeño rebote, como glassExpand. */
+html.pt-glass :is(.modal-sheet-backdrop, .ios-drum-modal-backdrop, .custom-sheet-backdrop, .glass-modal-backdrop, .pt-sheet-overlay, [id="pt-resena-overlay"]):is(.is-open, .is-visible) :is(.modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-sheet, .pt-resena-card) {
+	transform: perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1) !important;
+	opacity: 1 !important;
+	transition: transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.2s ease !important;
+}
+
+/* Hojas que pasan de display: none a visibles (alimentación): punto de partida de la animación. */
+@starting-style {
+	html.pt-glass :is(.modal-sheet-backdrop, .ios-drum-modal-backdrop, .custom-sheet-backdrop, .glass-modal-backdrop, .pt-sheet-overlay, [id="pt-resena-overlay"]):is(.is-open, .is-visible) :is(.modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-sheet, .pt-resena-card) {
+		transform:
+			perspective(1100px)
+			rotateX(calc(var(--pt-tap-v, 0) * -12deg))
+			rotateY(calc(var(--pt-tap-u, 0) * 12deg))
+			scale(0.4) !important;
+		opacity: 0 !important;
+	}
+}
+
+/* Las hojas inferiores reservaban espacio abajo para la zona segura del celular: flotando no hace falta. */
+html.pt-glass :is(.modal-sheet-panel, .ios-drum-sheet) {
+	padding-bottom: 22px !important;
+}
+
+/* Los modales de confirmación conservan su ancho. */
+html.pt-glass .glass-modal-card {
+	max-width: 400px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.pt-glass :is(.modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-sheet-overlay .pt-sheet, .pt-resena-card) {
+		transition: opacity 0.15s ease !important;
+	}
+}
+
 /* ── Menús desplegables (glassSelect) ── */
 html.pt-glass .wgfx-select {
 	width: 100%;
@@ -209,7 +332,8 @@ html.pt-glass :is(.glass-modal-card, #glass-modal-custom-slot):has(.wgfx-select)
 
 @media (prefers-reduced-transparency: reduce) {
 	html.pt-glass .pt-gs,
-	html.pt-glass :is(.app-header, .bottom-nav, .desktop-sidebar) {
+	html.pt-glass :is(.app-header, .bottom-nav, .desktop-sidebar),
+	html.pt-glass :is(.modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-sheet-overlay .pt-sheet, .pt-resena-card) {
 		background-color: var(--pt-glass-tint-solid) !important;
 		-webkit-backdrop-filter: none !important;
 		backdrop-filter: none !important;

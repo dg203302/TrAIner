@@ -151,7 +151,7 @@
 	const ensureSheet = () => new Promise((resolve) => {
 		if (window.PTBottomSheet) return resolve(true);
 		const s = document.createElement("script");
-		s.src = "/Scripts/ui_bottom_sheet.js?v=6";
+		s.src = "/Scripts/ui_bottom_sheet.js?v=7";
 		s.onload = () => resolve(!!window.PTBottomSheet);
 		s.onerror = () => resolve(false);
 		document.head.appendChild(s);

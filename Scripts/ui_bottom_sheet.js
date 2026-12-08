@@ -394,7 +394,6 @@
 			try {
 				if (!window.PTGlass?.canExpand?.()) return null;
 				if (!allowOutsideClose || !allowEscapeClose) return null;
-				if (/chatbot/i.test(className)) return null; // el chat mantiene su hoja inferior
 				return pickExpandTrigger(resolvedTrigger);
 			} catch {
 				return null;

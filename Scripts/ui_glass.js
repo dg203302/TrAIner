@@ -14,7 +14,7 @@
 	const KEY = "pt_estilo"; // "glass" | (vacío = clásico)
 	const BG_KEY = "pt_glass_fondo"; // "0" = fondo quieto
 	const VENDOR = "/Scripts/vendor/webglassfx-0.5.0/";
-	const CSS_VER = "1";
+	const CSS_VER = "2";
 
 	const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 	const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
@@ -111,10 +111,12 @@
 		"[data-no-glass]", ".wgfx-select", ".wgfx-expand__close", "[class*='skeleton']",
 	].join(",");
 	// Contenedores cuyo interior ya está "dentro del vidrio": lo de adentro es vidrio interno.
-	const GLASS_ROOTS = ".pt-gs, .wgfx, .app-header, .bottom-nav, .desktop-sidebar";
+	// Hojas propias de las pantallas: en modo Glass son paneles flotantes (glass_mode.css).
+	const SHEETS = ".modal-sheet-panel, .ios-drum-sheet, .custom-sheet-card, .glass-modal-card, .pt-resena-card";
+	const GLASS_ROOTS = ".pt-gs, .wgfx, .app-header, .bottom-nav, .desktop-sidebar, " + SHEETS;
 
-	// Barra superior, navegación y botones del header: tienen estilos propios en glass_mode.css.
-	const CHROME = ".app-header, .bottom-nav, .bottom-nav-inner, .desktop-sidebar, .header-btn";
+	// Barra superior, navegación, botones del header y hojas: tienen estilos propios en glass_mode.css.
+	const CHROME = ".app-header, .bottom-nav, .bottom-nav-inner, .desktop-sidebar, .header-btn, " + SHEETS;
 
 	const seen = new WeakSet();
 
@@ -149,6 +151,9 @@
 		const inGlass = el.parentElement && el.parentElement.closest(GLASS_ROOTS);
 		if (inGlass) {
 			el.classList.add(max < 22 ? "pt-gi-dark" : "pt-gi");
+			// Borde de luz y brillo solo si el elemento no trae los suyos (no se pisan estados activos).
+			if (cs.boxShadow === "none") el.classList.add("pt-gi-rim");
+			if (cs.backgroundImage === "none" && radius >= 6) el.classList.add("pt-gi-sheen");
 		} else {
 			el.classList.add("pt-gs");
 		}
@@ -213,9 +218,10 @@
 		try {
 			const small = window.innerWidth < 768;
 			bubbles = L.glassBubbles(bg, {
+				// Solo celestes, en tonos del acento de TrAIner.
 				palette: {
-					background: ["#0a0c14", "#06070b"],
-					colors: ["#9df3ff", "#b6a8ff", "#7cffb8", "#5b8cff", "#ff8fd1"],
+					background: ["#07121a", "#04080c"],
+					colors: ["#9df3ff", "#6fe3ff", "#c4faff", "#47c6ff", "#7ad9ff"],
 				},
 				count: small ? 14 : 22,
 				speed: 0.45,
@@ -230,8 +236,22 @@
 		} catch (e) { console.warn("[PTGlass] glassBubbles", e); }
 	};
 
-	// ── 6. Arranque ──
+	// ── 6. Hojas flotantes: crecen desde el punto tocado (como glassExpand) ──
+	// El último toque queda en variables de :root; glass_mode.css calcula con ellas el origen y la
+	// inclinación de cada hoja. Se guarda en el pointerdown, antes de que la hoja se abra, para que el
+	// estado inicial de la transición ya tenga el punto correcto.
+	const trackTap = (e) => {
+		const vw = window.innerWidth || 1;
+		const vh = window.innerHeight || 1;
+		root.style.setProperty("--pt-tap-x", `${Math.round(e.clientX)}px`);
+		root.style.setProperty("--pt-tap-y", `${Math.round(e.clientY)}px`);
+		root.style.setProperty("--pt-tap-u", ((e.clientX / vw) * 2 - 1).toFixed(3));
+		root.style.setProperty("--pt-tap-v", ((e.clientY / vh) * 2 - 1).toFixed(3));
+	};
+
+	// ── 7. Arranque ──
 	const start = async () => {
+		document.addEventListener("pointerdown", trackTap, { capture: true, passive: true });
 		scan(document.body);
 
 		let pending = new Set();
