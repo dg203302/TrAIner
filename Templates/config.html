@@ -14,11 +14,12 @@
     <link rel="icon" type="image/png" href="/Icons/2.png">
 
     <!-- Scripts auxiliares -->
+    <script src="/Scripts/ui_glass.js?v=1"></script>
     <script src="/Scripts/ui_idioma.js"></script>
-    <script src="/Scripts/ui_novedades.js?v=1"></script>
+    <script src="/Scripts/ui_novedades.js?v=2"></script>
     <script src="/Scripts/spa_router.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="/Scripts/ui_bottom_sheet.js?v=5"></script>
+    <script src="/Scripts/ui_bottom_sheet.js?v=6"></script>
 
     <style>
         :root {
@@ -1478,6 +1479,27 @@
             </section>
 
 
+
+            <!-- APARIENCIA (modo Glass) -->
+            <section class="section-container" id="seccion-apariencia">
+                <span class="section-header-title" data-i18n-en="Appearance">Apariencia</span>
+                <div class="card-danger-zone" style="gap: 16px;">
+                    <div style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px;">
+                        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                            <span style="font-size: 14.5px; font-weight: 700; color: #ffffff;" data-i18n-en="Interface style">Estilo de la interfaz</span>
+                            <span style="font-size: 12.5px; color: var(--text-secondary);" data-i18n-en="Glass: translucent panels and liquid effects">Glass: paneles translúcidos y efectos líquidos</span>
+                        </div>
+                        <span data-glass-switch="style"></span>
+                    </div>
+                    <div data-glass-only hidden style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+                        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                            <span style="font-size: 14.5px; font-weight: 700; color: #ffffff;" data-i18n-en="Animated background">Fondo animado</span>
+                            <span style="font-size: 12.5px; color: var(--text-secondary);" data-i18n-en="Turn it off to save battery">Desactivalo para ahorrar batería</span>
+                        </div>
+                        <span data-glass-switch="background"></span>
+                    </div>
+                </div>
+            </section>
 
             <!-- IDIOMA -->
             <section class="section-container">

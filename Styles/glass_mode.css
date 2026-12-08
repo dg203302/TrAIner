@@ -1,0 +1,224 @@
+/* Modo Glass de TrAIner. Solo se carga cuando el usuario lo activa (ver Scripts/ui_glass.js).
+   Todas las reglas cuelgan de html.pt-glass. Las clases las pone ui_glass.js:
+   - .pt-gc  envoltorio de página: transparente, deja ver el fondo.
+   - .pt-gs  superficie de vidrio (tarjeta de primer nivel): tinte + desenfoque del fondo.
+   - .pt-gi / .pt-gi-dark  elemento dentro de un vidrio: solo tinte (no se anida backdrop-filter).
+*/
+
+html.pt-glass {
+	background: #07080c !important;
+	color-scheme: dark;
+	--pt-glass-tint: rgb(20 22 30 / 0.46);
+	--pt-glass-tint-solid: rgb(20 22 30 / 0.94);
+	--pt-glass-blur: 22px;
+	--pt-glass-inner: rgb(255 255 255 / 0.055);
+	--pt-glass-inner-dark: rgb(0 0 0 / 0.22);
+}
+
+html.pt-glass body {
+	background: transparent !important;
+}
+
+/* ── Fondo ── */
+#pt-glass-bg {
+	position: fixed !important;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	overflow: hidden;
+	background:
+		radial-gradient(60% 45% at 15% 10%, rgb(157 243 255 / 0.16), transparent 70%),
+		radial-gradient(55% 40% at 90% 30%, rgb(182 168 255 / 0.16), transparent 70%),
+		radial-gradient(60% 45% at 40% 95%, rgb(124 255 184 / 0.1), transparent 70%),
+		linear-gradient(#0a0c14, #06070b);
+}
+
+/* Velo sobre las burbujas: el texto que queda directo sobre el fondo se sigue leyendo bien. */
+#pt-glass-bg::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: rgb(5 6 10 / 0.38);
+	pointer-events: none;
+}
+
+/* ── Superficies detectadas ── */
+html.pt-glass .pt-gc {
+	background-color: transparent !important;
+}
+
+html.pt-glass .pt-gs {
+	background-color: var(--pt-glass-tint) !important;
+	-webkit-backdrop-filter: blur(var(--pt-glass-blur)) saturate(170%) !important;
+	backdrop-filter: blur(var(--pt-glass-blur)) saturate(170%) !important;
+}
+
+html.pt-glass .pt-gi {
+	background-color: var(--pt-glass-inner) !important;
+}
+
+html.pt-glass .pt-gi-dark {
+	background-color: var(--pt-glass-inner-dark) !important;
+}
+
+/* ── Barra superior, navegación y menú lateral ──
+   Sin la librería (o mientras carga) quedan como vidrio esmerilado por CSS.
+   Con la librería, WebGlassFX controla tinte, borde y refracción. */
+html.pt-glass .app-header {
+	background-color: rgb(10 12 18 / 0.45) !important;
+	border-bottom-color: rgb(255 255 255 / 0.07) !important;
+}
+
+html.pt-glass .bottom-nav {
+	background-color: rgb(18 20 28 / 0.42) !important;
+	border-color: rgb(255 255 255 / 0.14) !important;
+}
+
+html.pt-glass .desktop-sidebar {
+	background-color: rgb(12 14 20 / 0.5) !important;
+}
+
+html.pt-glass .header-btn:not(.header-avatar-btn) {
+	background-color: rgb(255 255 255 / 0.06) !important;
+}
+
+html.pt-glass :is(.app-header, .bottom-nav, .desktop-sidebar, .header-btn).wgfx {
+	background-color: var(--wgfx-tint) !important;
+	-webkit-backdrop-filter: blur(var(--wgfx-blur, 16px)) saturate(var(--wgfx-saturate, 160%)) !important;
+	backdrop-filter: blur(var(--wgfx-blur, 16px)) saturate(var(--wgfx-saturate, 160%)) !important;
+	box-shadow: inset 0 1px 0 0 var(--wgfx-highlight), var(--wgfx-shadow) !important;
+}
+
+html.pt-glass :is(.bottom-nav, .header-btn).wgfx {
+	border-color: transparent !important;
+}
+
+/* Refracción (Chromium): la pone el core de WebGlassFX con data-wgfx-liquid. */
+html.pt-glass :is(.app-header, .bottom-nav, .desktop-sidebar, .header-btn).wgfx[data-wgfx-liquid] {
+	-webkit-backdrop-filter: blur(var(--wgfx-liquid-blur, 1px)) saturate(var(--wgfx-saturate, 160%)) var(--wgfx-liquid-filter) !important;
+	backdrop-filter: blur(var(--wgfx-liquid-blur, 1px)) saturate(var(--wgfx-saturate, 160%)) var(--wgfx-liquid-filter) !important;
+	box-shadow:
+		inset 0 1px 0 0 var(--wgfx-highlight),
+		inset 0 -1px 1px 0 rgb(255 255 255 / 0.12),
+		inset 0 0 18px -6px var(--wgfx-highlight),
+		var(--wgfx-shadow) !important;
+}
+
+/* Luz que sigue al puntero en los botones animados. */
+html.pt-glass .header-btn.wgfx[data-wgfx-motion] {
+	background-image: radial-gradient(
+		circle at var(--wgfx-mx, 50%) var(--wgfx-my, 0%),
+		rgb(255 255 255 / calc(var(--wgfx-glow, 0) * var(--wgfx-glow-strength, 0.32))),
+		transparent 60%
+	) !important;
+}
+
+html.pt-glass .nav-item.is-active {
+	text-shadow: 0 0 12px rgb(157 243 255 / 0.5);
+}
+
+/* ── Ventanas flotantes (PTBottomSheet) abiertas con glassExpand ── */
+/* Las pantallas traen un reset "* { margin: 0; padding: 0 }" que le gana a las reglas :where() de
+   WebGlassFX; acá se reponen los valores que la librería necesita. */
+dialog.wgfx-expand.pt-sheet-panel {
+	margin: auto;
+	padding: 0;
+	height: fit-content;
+	max-height: calc(100dvh - 48px);
+	--wgfx-expand-width: 500px;
+	--wgfx-expand-backdrop: rgb(4 5 10 / 0.5);
+	--wgfx-expand-backdrop-blur: 4px;
+	overflow: hidden;
+	color: #fff;
+	font-family: inherit;
+}
+
+dialog.wgfx-expand.pt-sheet-panel .wgfx-expand__body {
+	display: flex;
+	flex-direction: column;
+	max-height: inherit;
+}
+
+dialog.wgfx-expand.pt-sheet-panel .pt-sheet {
+	position: relative !important;
+	width: 100% !important;
+	max-width: none !important;
+	max-height: calc(100dvh - 48px) !important;
+	height: auto !important;
+	margin: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: inherit !important;
+	box-shadow: none !important;
+	transform: none !important;
+	opacity: 1 !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+}
+
+dialog.wgfx-expand.pt-sheet-panel .pt-sheet:focus {
+	outline: none;
+}
+
+/* ── Menús desplegables (glassSelect) ── */
+html.pt-glass .wgfx-select {
+	width: 100%;
+	--wgfx-select-active: rgb(157 243 255 / 0.2);
+}
+
+html.pt-glass .wgfx-select__button {
+	width: 100%;
+	min-height: 48px;
+	color: #fff;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+html.pt-glass .wgfx-select__button {
+	padding: 0.6em 0.9em;
+}
+
+html.pt-glass .wgfx-select__option {
+	padding: 0.5em 0.75em;
+}
+
+html.pt-glass .wgfx-select__group-label {
+	padding: 0.6em 0.75em 0.25em;
+}
+
+html.pt-glass .wgfx-select__popup {
+	padding: 6px;
+	z-index: 30;
+	color: #fff;
+	font-family: inherit;
+}
+
+/* Los modales propios de las pantallas no recortan el menú desplegable. */
+html.pt-glass :is(.glass-modal-card, #glass-modal-custom-slot):has(.wgfx-select) {
+	overflow: visible !important;
+}
+
+/* ── Sin desenfoque disponible o con transparencia reducida: vidrio sólido ── */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	html.pt-glass .pt-gs {
+		background-color: var(--pt-glass-tint-solid) !important;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	html.pt-glass .pt-gs,
+	html.pt-glass :is(.app-header, .bottom-nav, .desktop-sidebar) {
+		background-color: var(--pt-glass-tint-solid) !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	html.pt-glass .pt-gs {
+		background-color: Canvas !important;
+		border: 1px solid CanvasText;
+	}
+}

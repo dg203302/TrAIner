@@ -1,5 +1,83 @@
 [
     {
+        "id": "2026-12-08-modo-glass",
+        "fecha": "2026-12-08",
+        "icono": "sparkle",
+        "etiqueta": {
+            "es": "Nuevo diseño",
+            "en": "New look"
+        },
+        "titulo": {
+            "es": "Nuevo modo Glass",
+            "en": "New Glass mode"
+        },
+        "resumen": {
+            "es": "Paneles de vidrio translúcido, una barra con efecto líquido y ventanas que crecen desde lo que tocás. Activalo en Configuración › Apariencia.",
+            "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Settings › Appearance."
+        },
+        "intro": {
+            "es": "TrAIner tiene un nuevo estilo opcional: todo se ve como vidrio sobre un fondo de burbujas de colores. El estilo clásico sigue disponible.",
+            "en": "TrAIner has a new optional style: everything looks like glass over a background of colorful bubbles. The classic style is still available."
+        },
+        "secciones": [
+            {
+                "titulo": {
+                    "es": "Qué cambia",
+                    "en": "What changes"
+                },
+                "items": [
+                    {
+                        "es": "Las tarjetas, el encabezado y el menú se vuelven vidrio esmerilado que deja ver el fondo.",
+                        "en": "Cards, the header and the menu turn into frosted glass that lets the background show through."
+                    },
+                    {
+                        "es": "La barra de navegación y los botones de arriba tienen vidrio líquido que refracta lo que pasa por debajo (en Chrome, Edge y en la app de Android).",
+                        "en": "The navigation bar and the top buttons use liquid glass that refracts what scrolls underneath (in Chrome, Edge and the Android app)."
+                    },
+                    {
+                        "es": "Las ventanas de detalle crecen desde la tarjeta o el botón que tocaste, con una pequeña inclinación.",
+                        "en": "Detail windows grow out of the card or button you tapped, with a slight tilt."
+                    },
+                    {
+                        "es": "Los menús desplegables son de vidrio, con una píldora que se desliza hasta la opción elegida.",
+                        "en": "Drop-down menus are glass, with a pill that slides to the chosen option."
+                    }
+                ]
+            },
+            {
+                "titulo": {
+                    "es": "Cómo activarlo",
+                    "en": "How to turn it on"
+                },
+                "items": [
+                    {
+                        "es": "Tocá el botón de abajo, o andá a Configuración › Apariencia y elegí «Glass».",
+                        "en": "Tap the button below, or go to Settings › Appearance and choose “Glass”."
+                    },
+                    {
+                        "es": "Si querés ahorrar batería, podés dejar el fondo quieto con la opción «Fondo animado».",
+                        "en": "To save battery, you can keep the background still with the “Animated background” option."
+                    },
+                    {
+                        "es": "Para volver al diseño de siempre, elegí «Clásico» en el mismo lugar.",
+                        "en": "To go back to the usual design, choose “Classic” in the same place."
+                    }
+                ]
+            }
+        ],
+        "cta": {
+            "accion": "activar-glass",
+            "texto": {
+                "es": "Probar el modo Glass",
+                "en": "Try Glass mode"
+            },
+            "hecho": {
+                "es": "El modo Glass ya está activado",
+                "en": "Glass mode is already on"
+            }
+        }
+    },
+    {
         "id": "2026-10-10-varios-planes-y-mil-ejercicios",
         "fecha": "2026-10-10",
         "icono": "dumbbell",

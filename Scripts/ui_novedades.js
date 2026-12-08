@@ -38,6 +38,7 @@
 	const ICONS = {
 		store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>',
 		globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+		sparkle: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
 		dumbbell: '<path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3.5 9v6"/><path d="M20.5 9v6"/><path d="M6.5 12h11"/>',
 		default: '<path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/>',
 	};
@@ -125,6 +126,8 @@
 				background: #9df3ff; color: #0c0d10; font-weight: 800; font-size: 14px;
 			}
 			.pt-news-cta:active { transform: scale(0.98); }
+			button.pt-news-cta { width: 100%; border: 0; cursor: pointer; font-family: inherit; background: linear-gradient(135deg, #e9fdff, #9df3ff 55%, #b6a8ff); }
+			.pt-news-cta.is-done { background: rgba(157, 243, 255, 0.12); color: #9df3ff; border: 1px solid rgba(157, 243, 255, 0.3); }
 		`;
 		document.head.appendChild(style);
 	};
@@ -148,7 +151,7 @@
 	const ensureSheet = () => new Promise((resolve) => {
 		if (window.PTBottomSheet) return resolve(true);
 		const s = document.createElement("script");
-		s.src = "/Scripts/ui_bottom_sheet.js?v=5";
+		s.src = "/Scripts/ui_bottom_sheet.js?v=6";
 		s.onload = () => resolve(!!window.PTBottomSheet);
 		s.onerror = () => resolve(false);
 		document.head.appendChild(s);
@@ -190,9 +193,16 @@
 				<ul>${(s.items || []).map((it) => `<li>${esc(pick(it))}</li>`).join("")}</ul>
 			</section>`).join("");
 		const safeUrl = n.cta?.url && /^https:\/\//.test(n.cta.url) ? n.cta.url : "";
-		const cta = safeUrl
-			? `<a class="pt-news-cta" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(pick(n.cta.texto))}</a>`
-			: "";
+		const action = n.cta?.accion && ACTIONS[n.cta.accion] ? n.cta.accion : "";
+		let cta = "";
+		if (action) {
+			const done = ACTIONS[action].isDone?.();
+			cta = done
+				? `<span class="pt-news-cta is-done">${esc(pick(n.cta.hecho) || T("Ya está activado", "Already on"))}</span>`
+				: `<button type="button" class="pt-news-cta" data-news-action="${esc(action)}">${esc(pick(n.cta.texto))}</button>`;
+		} else if (safeUrl) {
+			cta = `<a class="pt-news-cta" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(pick(n.cta.texto))}</a>`;
+		}
 		return `
 			<article class="pt-news-detail">
 				<div class="pt-news-detail-top">
@@ -208,6 +218,14 @@
 			</article>`;
 	};
 
+	// Acciones que una novedad puede ofrecer con su botón (cta.accion en novedades.json).
+	const ACTIONS = {
+		"activar-glass": {
+			isDone: () => !!window.PTGlass?.isOn?.(),
+			run: () => window.PTGlass?.set?.(true),
+		},
+	};
+
 	const openDetail = async (n) => {
 		markSeen(n.id);
 		refreshBadge();
@@ -218,6 +236,13 @@
 			closeText: T("Cerrar", "Close"),
 			stack: true,
 			hideAd: true,
+			didOpen: (sheet) => {
+				sheet.addEventListener("click", (e) => {
+					const btn = e.target.closest("[data-news-action]");
+					if (!btn) return;
+					ACTIONS[btn.getAttribute("data-news-action")]?.run?.();
+				});
+			},
 		});
 		// Al volver a la lista, se actualizan las marcas de "Nuevo".
 	};

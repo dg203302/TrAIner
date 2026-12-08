@@ -265,11 +265,27 @@
 
 	// Track the last clicked element so we can use it as animation origin
 	let _lastClickedEl = null;
+	let _lastPointer = null;
 	document.addEventListener("pointerdown", (ev) => {
 		if (ev.target instanceof HTMLElement) {
 			_lastClickedEl = ev.target;
 		}
+		_lastPointer = { x: ev.clientX, y: ev.clientY, t: Date.now() };
 	}, { passive: true, capture: true });
+
+	// ── Modo Glass: la ventana crece desde el elemento tocado con WebGlassFX.glassExpand ──
+	const glassCloseAll = new Set();
+
+	/** El elemento "tarjeta/botón" más cercano al que se tocó, para que crezca desde ahí. */
+	const pickExpandTrigger = (el) => {
+		if (!(el instanceof Element)) return null;
+		const t = el.closest("button, a, [role='button'], [tabindex]:not([tabindex='-1']), label, li, [class*='card']") || el;
+		const r = t.getBoundingClientRect();
+		if (r.width < 8 || r.height < 8) return null;
+		// Elementos dentro de una ventana clásica que está por cerrarse no sirven de origen.
+		if (t.closest(".pt-sheet-overlay")) return null;
+		return t;
+	};
 
 	let activeCloseStack = [];
 	let scrollLockCount = 0;
@@ -316,6 +332,8 @@
 		} catch {
 			// ignore
 		}
+		Array.from(glassCloseAll).forEach((fn) => { try { fn(); } catch { /* ignore */ } });
+		glassCloseAll.clear();
 
 		activeCloseStack = [];
 		scrollLockCount = 0;
@@ -371,7 +389,19 @@
 			forceResetOverlays();
 		}
 
-		const unlock = lockScroll();
+		// En modo Glass (si hay de dónde crecer y la ventana se puede cerrar libremente) se usa glassExpand.
+		const glassTrigger = (() => {
+			try {
+				if (!window.PTGlass?.canExpand?.()) return null;
+				if (!allowOutsideClose || !allowEscapeClose) return null;
+				if (/chatbot/i.test(className)) return null; // el chat mantiene su hoja inferior
+				return pickExpandTrigger(resolvedTrigger);
+			} catch {
+				return null;
+			}
+		})();
+
+		let unlock = glassTrigger ? () => { } : lockScroll();
 
 		const overlay = document.createElement("div");
 		overlay.className = `pt-sheet-overlay${className ? ` overlay-${className}` : ""}`;
@@ -501,6 +531,97 @@
 			sheet.appendChild(topActionsWrap);
 		}
 		overlay.appendChild(sheet);
+
+		if (glassTrigger) {
+			let inst = null;
+			try {
+				sheet.removeAttribute("role");
+				sheet.removeAttribute("aria-modal");
+				inst = window.WebGlassFX.glassExpand(glassTrigger, {
+					content: sheet,
+					closeButton: false,
+					tilt: 14,
+					glass: window.PTGlass.panelGlass(),
+					label: ariaLabel || title || undefined,
+				});
+			} catch (e) {
+				console.warn("[PTBottomSheet] glassExpand no disponible, se usa la ventana clásica.", e);
+				inst = null;
+				sheet.setAttribute("role", "dialog");
+				sheet.setAttribute("aria-modal", "true");
+				unlock = lockScroll();
+			}
+
+			if (inst) {
+				const panel = inst.panel;
+				panel.classList.add("pt-sheet-panel");
+				if (className) panel.classList.add(`panel-${className}`);
+				// Sin título visible, el nombre accesible sale de ariaLabel (no de un <h2> vacío).
+				if (!title && (ariaLabel || closeText)) {
+					panel.removeAttribute("aria-labelledby");
+					panel.setAttribute("aria-label", ariaLabel || closeText);
+				}
+
+				let resolveGlass;
+				const glassDone = new Promise((resolve) => { resolveGlass = resolve; });
+				let finished = false;
+				let closing = false;
+
+				const finish = () => {
+					if (finished) return;
+					finished = true;
+					glassCloseAll.delete(forceClose);
+					activeCloseStack = activeCloseStack.filter((fn) => fn !== close);
+					glassTrigger.removeEventListener("wgfx-close", onLibClose);
+					if (backBtn) backBtn.removeEventListener("click", close);
+					if (closeBtn) closeBtn.removeEventListener("click", close);
+					try { inst.destroy(); } catch { /* ignore */ }
+					resolveGlass();
+				};
+				const runWillClose = () => {
+					try { if (typeof willClose === "function") willClose(); } catch { /* ignore */ }
+				};
+				// Escape, clic afuera o cierre desde el código: la librería anima y avisa con wgfx-close.
+				const onLibClose = () => {
+					if (!closing) { closing = true; runWillClose(); }
+					finish();
+				};
+				const close = () => {
+					if (closing || finished) return;
+					closing = true;
+					runWillClose();
+					inst.close().then(finish, finish);
+				};
+				// Cerrar sin animación (cuando se abre otra ventana que no se apila).
+				const forceClose = () => {
+					if (!closing) { closing = true; runWillClose(); }
+					finish();
+				};
+
+				glassTrigger.addEventListener("wgfx-close", onLibClose);
+				if (backBtn) backBtn.addEventListener("click", close);
+				if (closeBtn) closeBtn.addEventListener("click", close);
+				activeCloseStack.push(close);
+				glassCloseAll.add(forceClose);
+
+				// Crece desde el punto tocado, si el toque fue sobre el origen y es reciente.
+				const p = _lastPointer;
+				const r = glassTrigger.getBoundingClientRect();
+				const point = p && Date.now() - p.t < 4000 && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom
+					? { x: p.x, y: p.y }
+					: undefined;
+				inst.open(point).catch(() => { });
+
+				try {
+					if (typeof didOpen === "function") didOpen(sheet);
+				} catch {
+					// ignore
+				}
+
+				await glassDone;
+				return;
+			}
+		}
 
 		let resolvePromise;
 		const done = new Promise((resolve) => {
