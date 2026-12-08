@@ -8,16 +8,16 @@
             "en": "New look"
         },
         "titulo": {
-            "es": "Nuevo modo Glass",
-            "en": "New Glass mode"
+            "es": "Nuevo modo Glass y navegación más cómoda",
+            "en": "New Glass mode and easier navigation"
         },
         "resumen": {
-            "es": "Paneles de vidrio translúcido, una barra con efecto líquido y ventanas que crecen desde lo que tocás. Activalo en Configuración › Apariencia.",
-            "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Settings › Appearance."
+            "es": "Paneles de vidrio translúcido, una barra con efecto líquido y ventanas que crecen desde lo que tocás. Activalo en Perfil › Apariencia. Además, el encabezado y la barra de abajo se achican al scrollear.",
+            "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Profile › Appearance. Plus, the header and bottom bar shrink as you scroll."
         },
         "intro": {
-            "es": "TrAIner tiene un nuevo estilo opcional: todo se ve como vidrio sobre un fondo de burbujas de colores. El estilo clásico sigue disponible.",
-            "en": "TrAIner has a new optional style: everything looks like glass over a background of colorful bubbles. The classic style is still available."
+            "es": "TrAIner tiene un nuevo estilo opcional: todo se ve como vidrio sobre un fondo de burbujas celestes. El estilo clásico sigue disponible.",
+            "en": "TrAIner has a new optional style: everything looks like glass over a background of light-blue bubbles. The classic style is still available."
         },
         "secciones": [
             {
@@ -46,13 +46,37 @@
             },
             {
                 "titulo": {
+                    "es": "También en esta versión (en cualquier estilo)",
+                    "en": "Also in this version (in any style)"
+                },
+                "items": [
+                    {
+                        "es": "Al bajar, el encabezado se achica y la barra de abajo se vuelve un círculo con la sección en la que estás, así ves más contenido.",
+                        "en": "As you scroll down, the header shrinks and the bottom bar turns into a circle showing the section you're in, so you see more content."
+                    },
+                    {
+                        "es": "Tocá el círculo para abrir la barra y cambiar de sección, o scrolleá hacia arriba y vuelven los dos.",
+                        "en": "Tap the circle to open the bar and switch sections, or scroll up and both come back."
+                    },
+                    {
+                        "es": "Las secciones se llaman igual en todos lados: Inicio, Calendario, Plan de Entreno, Alimentación, Chat y Perfil.",
+                        "en": "Sections have the same name everywhere: Home, Calendar, Workout Plan, Nutrition, Chat and Profile."
+                    },
+                    {
+                        "es": "El aviso para instalar la app ahora es una línea chica en Inicio, en lugar de una ventana.",
+                        "en": "The prompt to install the app is now a small line on Home instead of a pop-up window."
+                    }
+                ]
+            },
+            {
+                "titulo": {
                     "es": "Cómo activarlo",
                     "en": "How to turn it on"
                 },
                 "items": [
                     {
-                        "es": "Tocá el botón de abajo, o andá a Configuración › Apariencia y elegí «Glass».",
-                        "en": "Tap the button below, or go to Settings › Appearance and choose “Glass”."
+                        "es": "Tocá el botón de abajo, o andá a Perfil › Apariencia y elegí «Glass».",
+                        "en": "Tap the button below, or go to Profile › Appearance and choose “Glass”."
                     },
                     {
                         "es": "Si querés ahorrar batería, podés dejar el fondo quieto con la opción «Fondo animado».",

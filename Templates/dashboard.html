@@ -24,6 +24,7 @@
 
     <!-- Scripts auxiliares -->
     <script src="/Scripts/ui_glass.js?v=2"></script>
+    <script src="/Scripts/ui_scroll_chrome.js?v=1" defer></script>
     <script src="/Scripts/ui_idioma.js"></script>
     <script src="/Scripts/ui_novedades.js?v=2"></script>
     <script src="/Scripts/spa_router.js"></script>
@@ -1240,289 +1241,26 @@
             stroke: #0c0d10;
         }
 
-        /* ── POPUP / MODAL INSTALACIÓN PWA (DARK GLASSMORPHIC) ── */
-        .pwa-prompt-container {
-            position: fixed;
-            inset: 0;
-            z-index: 2500;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 0 16px calc(var(--nav-height, 78px) + 16px + env(safe-area-inset-bottom, 0px));
-            pointer-events: none;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
+        /* ── AVISO INSTALACIÓN PWA (TEXTO CHICO) ── */
+        .pwa-hint { display: none; }
+        .pwa-hint.is-visible {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+            margin: 10px 2px 2px; font-size: 12.5px; line-height: 1.4;
+            color: rgba(255, 255, 255, 0.55);
         }
-
-        .pwa-prompt-container.is-visible {
-            pointer-events: auto;
-            opacity: 1;
-            visibility: visible;
+        .pwa-hint-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: none; border: 0; padding: 4px 0; font: inherit; font-weight: 600;
+            color: rgba(255, 255, 255, 0.8); cursor: pointer;
+            text-decoration: underline; text-underline-offset: 3px;
+            text-decoration-color: rgba(255, 255, 255, 0.3);
         }
-
-        .pwa-prompt-backdrop {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            opacity: 0;
-            transition: opacity 0.35s ease;
+        .pwa-hint-link svg { width: 14px; height: 14px; flex: none; }
+        .pwa-hint-close {
+            background: none; border: 0; padding: 4px 6px; font: inherit; font-size: 15px; line-height: 1;
+            color: rgba(255, 255, 255, 0.45); cursor: pointer;
         }
-
-        .pwa-prompt-container.is-visible .pwa-prompt-backdrop {
-            opacity: 1;
-        }
-
-        .pwa-prompt-card {
-            position: relative;
-            width: 100%;
-            max-width: 440px;
-            background: rgba(18, 20, 26, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 26px;
-            padding: 22px 20px 20px 20px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-            backdrop-filter: blur(32px);
-            -webkit-backdrop-filter: blur(32px);
-            transform: translateY(35px) scale(0.96);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .pwa-prompt-container.is-visible .pwa-prompt-card {
-            transform: translateY(0) scale(1);
-        }
-
-        .pwa-prompt-glow {
-            position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 220px;
-            height: 120px;
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
-            pointer-events: none;
-        }
-
-        .pwa-prompt-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #8a909a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .pwa-prompt-close:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.12);
-            transform: scale(1.05);
-        }
-
-        .pwa-prompt-close:active {
-            transform: scale(0.92);
-        }
-
-        .pwa-prompt-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 12px;
-        }
-
-        .pwa-prompt-app-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            background: #090a0d;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            flex-shrink: 0;
-        }
-
-        .pwa-logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .pwa-prompt-header-info {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .pwa-prompt-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 11px;
-            font-weight: 700;
-            color: #94a3b8;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            width: fit-content;
-        }
-
-        .pwa-badge-pulse {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: #2ed573;
-            box-shadow: 0 0 8px rgba(46, 213, 115, 0.8);
-        }
-
-        .pwa-prompt-title {
-            font-size: 19px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.4px;
-        }
-
-        .pwa-prompt-description {
-            font-size: 13.5px;
-            line-height: 1.45;
-            color: #9ca3af;
-            margin-bottom: 14px;
-        }
-
-        .pwa-prompt-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-
-        .pwa-feature-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            font-size: 12px;
-            color: #e2e8f0;
-            font-weight: 600;
-        }
-
-        .pwa-feature-pill svg {
-            stroke: #60a5fa;
-            flex-shrink: 0;
-        }
-
-        .pwa-ios-guide {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .pwa-ios-step {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: #cbd5e1;
-        }
-
-        .pwa-step-num {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 800;
-            color: #ffffff;
-            flex-shrink: 0;
-        }
-
-        .pwa-step-text .inline-svg {
-            vertical-align: middle;
-            display: inline-block;
-            color: #60a5fa;
-            margin: 0 3px;
-        }
-
-        .pwa-prompt-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .pwa-btn-primary {
-            flex: 1.5;
-            height: 48px;
-            background: #ffffff;
-            color: #0c0d10;
-            border: none;
-            border-radius: 999px;
-            font-size: 14.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 18px rgba(255, 255, 255, 0.2);
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .pwa-btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 24px rgba(255, 255, 255, 0.28);
-        }
-
-        .pwa-btn-primary:active {
-            transform: scale(0.97);
-        }
-
-        .pwa-btn-secondary {
-            flex: 1;
-            height: 48px;
-            background: rgba(255, 255, 255, 0.05);
-            color: #94a3b8;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 999px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .pwa-btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.09);
-            color: #ffffff;
-        }
-
-        .pwa-btn-secondary:active {
-            transform: scale(0.97);
-        }
+        .pwa-hint-ios { flex-basis: 100%; }
 
         /* ── PUBLICIDAD / SPONSOR DARK GLASSMORPHIC ── */
         .pt-ad-container {
@@ -1802,6 +1540,15 @@
                 </a>
             </div>
         </header>
+        <!-- ── AVISO INSTALACIÓN PWA (SOLO MÓVIL Y NO INSTALADA) ── -->
+        <div id="pwa-install-banner" class="pwa-hint" aria-hidden="true">
+            <button type="button" class="pwa-hint-link" id="pwa-btn-install">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span id="pwa-install-btn-text" data-i18n-en="Install TrAIner on your phone">Instalá TrAIner en tu celular</span>
+            </button>
+            <button type="button" class="pwa-hint-close" id="pwa-btn-dismiss" aria-label="Ocultar aviso" data-i18n-en-aria-label="Hide notice">&times;</button>
+            <span class="pwa-hint-ios" id="pwa-ios-guide" style="display: none;" data-i18n-en="In Safari, tap Share and then 'Add to Home Screen'.">En Safari, tocá Compartir y luego «Agregar a inicio».</span>
+        </div>
 
         <!-- PRIMERA FILA (2 COLUMNAS): WORKOUT HOY + BODY WEIGHT -->
         <section class="hero-grid">
@@ -2027,7 +1774,7 @@
         <div class="bottom-nav-inner">
             <!-- 1. Grid / Workouts (Activo) -->
             <a href="/Templates/dashboard.html" class="nav-item is-active"
-                aria-label="Panel de Entrenamientos">
+                aria-label="Inicio" data-i18n-en-aria-label="Home">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="3" width="7" height="7" rx="2"></rect>
                     <rect x="14" y="3" width="7" height="7" rx="2"></rect>
@@ -2038,7 +1785,7 @@
 
             <!-- 2. Calendario -->
             <a href="/Templates/calendario_renov.html" class="nav-item"
-                aria-label="Calendario de Entreno">
+                aria-label="Calendario" data-i18n-en-aria-label="Calendar">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -2049,7 +1796,7 @@
 
             <!-- 3. Gráficas / Analytics / Planes -->
             <a href="/Templates/plan_entreno.html" class="nav-item"
-                aria-label="Plan de Entrenamiento">
+                aria-label="Plan de Entreno" data-i18n-en-aria-label="Workout Plan">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="m6.5 6.5 11 11"></path>
@@ -2064,7 +1811,7 @@
 
             <!-- 4. Alimentación -->
             <a href="/Templates/plan_alimentacion.html" class="nav-item"
-                aria-label="Plan de Alimentación">
+                aria-label="Alimentación" data-i18n-en-aria-label="Nutrition">
                 <svg viewBox="0 0 24 24">
                     <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
                     <path d="M7 2v20"></path>
@@ -2074,84 +1821,13 @@
 
             <!-- 5. Chat Asistente IA -->
             <a href="/Templates/chatbot.html" class="nav-item" id="btn-nav-chat"
-                aria-label="Asistente Inteligente TrAIner">
+                aria-label="Chat" data-i18n-en-aria-label="Chat">
                 <svg viewBox="0 0 24 24">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
             </a>
         </div>
     </nav>
-
-    <!-- ── POPUP / MODAL INSTALACIÓN PWA (SOLO MÓVIL Y NO INSTALADA) ── -->
-    <div id="pwa-install-banner" class="pwa-prompt-container" aria-hidden="true">
-        <div class="pwa-prompt-backdrop" id="pwa-prompt-backdrop"></div>
-        <div class="pwa-prompt-card" role="dialog" aria-modal="true" aria-labelledby="pwa-prompt-title">
-            <div class="pwa-prompt-glow" aria-hidden="true"></div>
-            
-            <button class="pwa-prompt-close" id="pwa-btn-dismiss" aria-label="Cerrar notificación">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-
-            <div class="pwa-prompt-header">
-                <div class="pwa-prompt-app-icon">
-                    <img src="/Icons/2.png" alt="TrAIner Logo" class="pwa-logo-img">
-                </div>
-                <div class="pwa-prompt-header-info">
-                    <div class="pwa-prompt-badge">
-                        <span class="pwa-badge-pulse"></span>
-                        <span data-i18n-en="Official App">App Oficial</span>
-                    </div>
-                    <h3 class="pwa-prompt-title" id="pwa-prompt-title">Instalá Tr<span>AI</span>ner</h3>
-                </div>
-            </div>
-
-            <p class="pwa-prompt-description" data-i18n-en="Install TrAIner on your home screen for full-screen workouts, faster loading, and offline access.">
-                Instalá la app en tu pantalla de inicio para una experiencia a pantalla completa, entrenamientos fluidos y acceso instantáneo.
-            </p>
-
-            <div class="pwa-prompt-features">
-                <div class="pwa-feature-pill">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                    <span data-i18n-en="Fast & fluid">Rápida y fluida</span>
-                </div>
-                <div class="pwa-feature-pill">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                    <span data-i18n-en="Full screen">Sin barras de navegador</span>
-                </div>
-                <div class="pwa-feature-pill">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                    <span data-i18n-en="Safe & lightweight">Ligera y segura</span>
-                </div>
-            </div>
-
-            <!-- Guía especial para iOS Safari -->
-            <div class="pwa-ios-guide" id="pwa-ios-guide" style="display: none;">
-                <div class="pwa-ios-step">
-                    <span class="pwa-step-num">1</span>
-                    <span class="pwa-step-text" data-i18n-en="Tap the Share button in Safari">Toca el botón <strong>Compartir</strong> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="inline-svg"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg></span>
-                </div>
-                <div class="pwa-ios-step">
-                    <span class="pwa-step-num">2</span>
-                    <span class="pwa-step-text" data-i18n-en="Select 'Add to Home Screen'">Selecciona <strong>«Agregar al inicio»</strong> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="inline-svg"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span>
-                </div>
-            </div>
-
-            <div class="pwa-prompt-actions">
-                <button class="pwa-btn-primary" id="pwa-btn-install">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span id="pwa-install-btn-text" data-i18n-en="Install App">Instalar App</span>
-                </button>
-                <button class="pwa-btn-secondary" id="pwa-btn-later" data-i18n-en="Not now">Ahora no</button>
-            </div>
-        </div>
-    </div>
 
     <!-- ── LÓGICA DE RECUPERACIÓN Y CONEXIÓN CON SUPABASE ── -->
     <script type="module">
@@ -2865,7 +2541,7 @@
 
             if (!rawDiet || rawDiet === "Ninguno" || rawDiet === "Proximamente") {
                 if (titleEl) titleEl.textContent = "Sin plan nutricional";
-                if (descEl) descEl.textContent = "Genera tu plan de comidas en Planes";
+                if (descEl) descEl.textContent = "Generá tu plan de comidas en Alimentación";
                 if (kcalEl) kcalEl.textContent = "--";
                 return;
             }
@@ -3508,15 +3184,6 @@
 
             const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || 
                           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-            if (isIOS) {
-                if (iosGuide) iosGuide.style.display = 'flex';
-                if (installBtnText) {
-                    installBtnText.textContent = 'Cómo instalar';
-                    installBtnText.setAttribute('data-i18n-en', 'How to install');
-                }
-            }
-
             // Mostrar suavemente tras una pequeña pausa para no interrumpir la carga inicial
             setTimeout(() => {
                 if (isAppInstalledAsPWA() || !isUserOnMobileDevice()) return;

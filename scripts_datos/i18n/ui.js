@@ -159,6 +159,8 @@ module.exports = [
 	["Calendario · TrAIner", "Calendar · TrAIner"],
 	["Chat · TrAIner", "Chat · TrAIner"],
 	["Plan de Alimentación · TrAIner", "Meal Plan · TrAIner"],
+	["Alimentación · TrAIner", "Nutrition · TrAIner"],
+	["Perfil · TrAIner", "Profile · TrAIner"],
 	["Plan de Entreno · TrAIner", "Workout Plan · TrAIner"],
 	["Planes", "Plans"],
 	["Calendario", "Calendar"],

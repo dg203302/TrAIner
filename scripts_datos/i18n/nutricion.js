@@ -17,7 +17,7 @@ module.exports = [
 	["Generar plan de alimentación", "Generate meal plan"],
 	["Generar Plan de Alimentación con IA", "Generate AI Meal Plan"],
 	["Generá un plan de alimentación semanal personalizado con inteligencia artificial adaptado a tus metas calóricas y biométricas.", "Generate a personalized weekly meal plan with artificial intelligence adapted to your calorie goals and body metrics."],
-	["Genera tu plan de comidas en Planes", "Generate your meal plan in Plans"],
+	["Generá tu plan de comidas en Alimentación", "Generate your meal plan in Nutrition"],
 	["Regenerar plan de alimentación", "Regenerate meal plan"],
 	["Refrescar plan de alimentación", "Refresh meal plan"],
 	["Opciones de plan de alimentación", "Meal plan options"],
