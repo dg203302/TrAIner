@@ -65,3 +65,34 @@ body .pt-ad-slot-wrapper img {
 body.has-fixed-ad .app-container {
 	padding-bottom: calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px) + var(--pt-ad-h) + 12px);
 }
+
+/* ── Variante en el header: el anuncio ocupa el hueco entre el título y los botones.
+   No se mueve el nodo (recargaría el iframe): se posiciona fijo encima del header. */
+html.pt-ad-in-header body .pt-ad-container {
+	top: var(--pt-adh-top, 8px);
+	bottom: auto;
+	left: var(--pt-adh-left, 50%);
+	width: var(--pt-adh-w, 160px);
+	max-width: none;
+	transform: none;
+	z-index: 101;
+}
+
+html.pt-ad-in-header body .pt-ad-card {
+	padding: 0;
+	gap: 0;
+	border-radius: 8px;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+html.pt-ad-in-header body .pt-ad-header { display: none; }
+
+html.pt-ad-in-header body .pt-ad-slot-wrapper { border-radius: 8px; }
+
+html.pt-ad-in-header body.has-fixed-ad .app-container {
+	padding-bottom: calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px));
+}

@@ -12,8 +12,8 @@
             "en": "New Glass mode and easier navigation"
         },
         "resumen": {
-            "es": "Paneles de vidrio translúcido, una barra con efecto líquido y ventanas que crecen desde lo que tocás. Activalo en Perfil › Apariencia. Además, el encabezado y la barra de abajo se achican al scrollear.",
-            "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Profile › Appearance. Plus, the header and bottom bar shrink as you scroll."
+            "es": "Paneles de vidrio translúcido, una barra con efecto líquido y ventanas que crecen desde lo que tocás. Activalo en Perfil › Apariencia. Además, el encabezado es más compacto y la barra de abajo es un círculo que se abre al tocarlo.",
+            "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Profile › Appearance. Plus, the header is more compact and the bottom bar is a circle that opens when you tap it."
         },
         "intro": {
             "es": "TrAIner tiene un nuevo estilo opcional: todo se ve como vidrio sobre un fondo de burbujas celestes. El estilo clásico sigue disponible.",
@@ -51,12 +51,12 @@
                 },
                 "items": [
                     {
-                        "es": "Al bajar, el encabezado se achica y la barra de abajo se vuelve un círculo con la sección en la que estás, así ves más contenido.",
-                        "en": "As you scroll down, the header shrinks and the bottom bar turns into a circle showing the section you're in, so you see more content."
+                        "es": "El encabezado es más compacto y la barra de abajo es un círculo con la sección en la que estás, así ves más contenido.",
+                        "en": "The header is more compact and the bottom bar is a circle showing the section you're in, so you see more content."
                     },
                     {
-                        "es": "Tocá el círculo para abrir la barra y cambiar de sección, o scrolleá hacia arriba y vuelven los dos.",
-                        "en": "Tap the circle to open the bar and switch sections, or scroll up and both come back."
+                        "es": "Tocá el círculo para abrir la barra y cambiar de sección; tocá afuera para cerrarla.",
+                        "en": "Tap the circle to open the bar and switch sections; tap outside to close it."
                     },
                     {
                         "es": "Las secciones se llaman igual en todos lados: Inicio, Calendario, Plan de Entreno, Alimentación, Chat y Perfil.",

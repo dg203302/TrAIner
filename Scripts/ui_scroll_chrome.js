@@ -1,195 +1,157 @@
 /* ui_scroll_chrome.js
-   Al scrollear hacia abajo el header se compacta y la barra inferior se vuelve
-   un círculo con la sección actual; al scrollear hacia arriba (o tocar el
-   círculo) ambos vuelven a expandirse. Funciona en modo clásico y en Glass.
-
-   El header cambia de alto pero compensa con margin-bottom, así el contenido
-   de abajo no se mueve y el scroll no "salta" (evita bucles de anclaje). */
+   - El encabezado se muestra siempre compacto.
+   - La barra inferior se muestra siempre como un círculo con la sección actual;
+     al tocarlo se abre la barra completa para cambiar de sección. Se vuelve a
+     cerrar al tocar fuera, con Escape o al scrollear.
+   La animación usa solo transform y opacity (sin cambiar tamaños), así el
+   navegador no recalcula el diseño ni regenera el vidrio en cada cuadro.
+   Se carga sin defer en el <head> para que el header ya pinte compacto. */
 (function () {
 	"use strict";
 	if (window.PTScrollChrome) return;
 
+	const EASE_OUT = "cubic-bezier(.2,.9,.3,1)";
 	const CSS = `
-html.pt-sc { overflow-anchor: none; }
-html.pt-sc .app-header {
-	transition: padding .3s cubic-bezier(.4,0,.2,1), margin-bottom .3s cubic-bezier(.4,0,.2,1), box-shadow .3s ease;
-}
-html.pt-sc .app-header .header-title {
-	transition: font-size .3s cubic-bezier(.4,0,.2,1);
-}
-html.pt-sc .app-header .header-user-status {
-	max-height: 22px; overflow: hidden;
-	transition: max-height .3s cubic-bezier(.4,0,.2,1), margin-top .3s cubic-bezier(.4,0,.2,1), opacity .2s ease;
-}
-html.pt-sc .app-header .header-btn {
-	transition: width .3s cubic-bezier(.4,0,.2,1), height .3s cubic-bezier(.4,0,.2,1), background-color .2s ease, transform .2s ease;
-}
-html.pt-sc .app-header.pt-hdr-compact {
+html .app-header {
 	padding-top: calc(8px + env(safe-area-inset-top, 6px)) !important;
 	padding-bottom: 8px !important;
-	margin-bottom: var(--pt-hdr-d, 0px) !important;
 }
-html.pt-sc .app-header.pt-hdr-compact .header-title { font-size: 21px !important; }
-html.pt-sc .app-header.pt-hdr-compact .header-user-status { max-height: 0; margin-top: 0; opacity: 0; }
-html.pt-sc .app-header.pt-hdr-compact .header-btn { width: 36px !important; height: 36px !important; }
-html.pt-sc .app-header.pt-hdr-measure,
-html.pt-sc .app-header.pt-hdr-measure * { transition: none !important; }
+html .app-header .header-title { font-size: 21px !important; }
+html .app-header .header-user-status { display: none !important; }
+html .app-header .header-btn { width: 36px !important; height: 36px !important; }
 
-html.pt-sc .bottom-nav {
-	transition: width .38s cubic-bezier(.4,0,.2,1), padding .38s cubic-bezier(.4,0,.2,1), max-width .38s cubic-bezier(.4,0,.2,1);
+/* Barra completa: oculta hasta abrirla. */
+html.pt-sc .bottom-nav:not(.pt-nav-fab) {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateX(-50%) translateY(10px) scale(.86) !important;
+	transform-origin: 50% 100%;
+	transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
 }
-html.pt-sc .bottom-nav .nav-item,
-html.pt-sc .bottom-nav .pt-nav-fab {
-	flex: none; overflow: hidden;
-	transition: width .32s cubic-bezier(.4,0,.2,1), opacity .2s ease, transform .2s cubic-bezier(.4,0,.2,1);
+html.pt-sc.pt-nav-open .bottom-nav:not(.pt-nav-fab) {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateX(-50%) !important;
+	transition: opacity .16s ease, transform .26s ${EASE_OUT}, visibility 0s;
 }
-html.pt-sc .bottom-nav .nav-item svg,
-html.pt-sc .bottom-nav .pt-nav-fab svg { flex: none; }
-html.pt-sc .bottom-nav .pt-nav-fab {
-	display: flex; align-items: center; justify-content: center;
-	width: 0; height: 48px; padding: 0; border: 0; border-radius: 50%;
-	background: transparent; color: #fff; opacity: 0; pointer-events: none;
+
+/* Círculo con la sección actual. */
+html.pt-sc .bottom-nav.pt-nav-fab {
+	width: 64px !important;
+	max-width: 64px !important;
+	height: 64px !important;
+	padding: 0 !important;
+	color: #fff;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+	transform: translateX(-50%) !important;
+	transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s;
 }
-html.pt-sc .bottom-nav .pt-nav-fab svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.1; fill: none; }
-html.pt-sc .bottom-nav.pt-nav-collapsed {
-	width: 64px !important; max-width: 64px !important; padding: 0 !important; cursor: pointer;
+html.pt-sc .bottom-nav.pt-nav-fab svg {
+	width: 22px; height: 22px; flex: none;
+	stroke: currentColor; stroke-width: 2.1; fill: none;
 }
-html.pt-sc .bottom-nav.pt-nav-collapsed .bottom-nav-inner { justify-content: center; }
-html.pt-sc .bottom-nav.pt-nav-collapsed .nav-item:not(.is-active) {
-	width: 0 !important; opacity: 0; pointer-events: none;
+html.pt-sc .bottom-nav.pt-nav-fab:active { transform: translateX(-50%) scale(.92) !important; }
+html.pt-sc.pt-nav-open .bottom-nav.pt-nav-fab {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateX(-50%) scale(.7) !important;
+	transition: opacity .12s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
 }
-html.pt-sc .bottom-nav.pt-nav-collapsed.pt-nav-noactive .pt-nav-fab { width: 48px; opacity: 1; }
-html.pt-sc .bottom-nav.pt-nav-collapsed .nav-item.is-active { transform: scale(1.04); }
+html.pt-sc .bottom-nav.pt-nav-animating { will-change: transform, opacity; }
+
 @media (prefers-reduced-motion: reduce) {
-	html.pt-sc .app-header, html.pt-sc .app-header *,
-	html.pt-sc .bottom-nav, html.pt-sc .bottom-nav * { transition: none !important; }
+	html.pt-sc .bottom-nav { transition: none !important; }
 }`;
 
-	const DOWN = 14;      // px acumulados hacia abajo para compactar
-	const UP = 10;        // px acumulados hacia arriba para expandir
-	const MIN_Y = 80;     // no compactar cerca del principio
-	const TOP_Y = 24;     // siempre expandido arriba de todo
-	const MIN_RANGE = 220; // recorrido mínimo de scroll para compactar
+	const GRID_ICON = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>';
+	const CLOSE_SCROLL = 24; // px de scroll que cierran la barra abierta
 
-	let header = null, nav = null;
-	let compact = false;
-	let lastY = 0, acc = 0, scroller = null;
+	// Estilos ya mismo (estamos en el <head>), antes del primer pintado.
+	const st = document.createElement("style");
+	st.id = "pt-scroll-chrome-css";
+	st.textContent = CSS;
+	(document.head || document.documentElement).appendChild(st);
 
-	function injectStyle() {
-		if (document.getElementById("pt-scroll-chrome-css")) return;
-		const st = document.createElement("style");
-		st.id = "pt-scroll-chrome-css";
-		st.textContent = CSS;
-		document.head.appendChild(st);
+	let nav = null, fab = null, open = false, openY = 0;
+	const root = document.documentElement;
+
+	function pulse(el) {
+		if (!el) return;
+		el.classList.add("pt-nav-animating");
+		clearTimeout(el._ptAnim);
+		el._ptAnim = setTimeout(() => el.classList.remove("pt-nav-animating"), 320);
 	}
 
-	/* Mide cuánto se achica el header para compensarlo con margin-bottom. */
-	function measureHeader() {
-		if (!header) return;
-		const was = header.classList.contains("pt-hdr-compact");
-		header.classList.add("pt-hdr-measure");
-		header.classList.remove("pt-hdr-compact");
-		const full = header.getBoundingClientRect().height;
-		header.classList.add("pt-hdr-compact");
-		header.style.setProperty("--pt-hdr-d", "0px");
-		const small = header.getBoundingClientRect().height;
-		header.style.setProperty("--pt-hdr-d", Math.max(0, full - small) + "px");
-		if (!was) header.classList.remove("pt-hdr-compact");
-		void header.offsetHeight;
-		header.classList.remove("pt-hdr-measure");
-	}
-
-	function navVisible() {
-		return !!nav && nav.getClientRects().length > 0;
-	}
-
-	function setCompact(on) {
-		if (on === compact) return;
-		compact = on;
-		if (header) header.classList.toggle("pt-hdr-compact", on);
-		if (nav && navVisible()) {
-			nav.classList.toggle("pt-nav-collapsed", on);
+	function setOpen(on) {
+		if (on === open) return;
+		open = on;
+		openY = window.scrollY || 0;
+		pulse(nav); pulse(fab);
+		root.classList.toggle("pt-nav-open", on);
+		if (fab) fab.setAttribute("aria-expanded", on ? "true" : "false");
+		if (on) {
+			const first = nav.querySelector(".nav-item.is-active") || nav.querySelector(".nav-item");
+			// Foco solo si se abrió con teclado, para no mostrar el anillo al tocar.
+			if (first && fab && fab.matches(":focus-visible")) first.focus({ preventScroll: true });
 		}
 	}
 
-	function scrollLocked() {
-		const b = document.body;
-		if (!b) return false;
-		if (b.style.position === "fixed") return true;
-		const ob = getComputedStyle(b).overflowY, oh = getComputedStyle(document.documentElement).overflowY;
-		return ob === "hidden" || oh === "hidden";
-	}
-
-	function readY(target) {
-		if (!target || target === document || target === document.documentElement || target === document.body) {
-			return { y: window.scrollY || document.documentElement.scrollTop || 0, max: (document.scrollingElement || document.documentElement).scrollHeight - window.innerHeight, el: null };
-		}
-		return { y: target.scrollTop, max: target.scrollHeight - target.clientHeight, el: target };
-	}
-
-	function onScroll(e) {
-		const t = e.target;
-		// Solo el scroll que mueve la página (ventana o el contenedor que tiene al header).
-		if (t !== document && t !== document.documentElement && t !== document.body) {
-			if (!(t instanceof Element) || !header || !t.contains(header)) return;
-		}
-		const r = readY(t);
-		const max = r.max, el = r.el;
-		const y = Math.max(0, Math.min(r.y, max)); // ignora el rebote elástico de iOS
-		if (el !== scroller) { scroller = el; lastY = y; acc = 0; return; }
-		const dy = y - lastY;
-		lastY = y;
-		if (scrollLocked() || Math.abs(dy) > window.innerHeight * 0.9) { acc = 0; return; }
-		if (y < TOP_Y) { acc = 0; setCompact(false); return; }
-		if (max < MIN_RANGE) { acc = 0; setCompact(false); return; } // página corta: no vale la pena
-		if ((dy > 0 && acc < 0) || (dy < 0 && acc > 0)) acc = 0;
-		acc += dy;
-		if (acc > DOWN && y > MIN_Y) { acc = 0; setCompact(true); }
-		else if (acc < -UP) { acc = 0; setCompact(false); }
-	}
-
-	function setupNav() {
-		nav = document.querySelector(".bottom-nav");
-		if (!nav) return;
-		const inner = nav.querySelector(".bottom-nav-inner") || nav;
-		if (!nav.querySelector(".nav-item.is-active") && !inner.querySelector(".pt-nav-fab")) {
-			const fab = document.createElement("span");
-			fab.className = "pt-nav-fab";
-			fab.setAttribute("aria-hidden", "true");
-			fab.innerHTML = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>';
-			inner.insertBefore(fab, inner.firstChild);
-			nav.classList.add("pt-nav-noactive");
-		}
-		// Tocar el círculo lo expande en vez de navegar.
-		nav.addEventListener("click", (e) => {
-			if (!nav.classList.contains("pt-nav-collapsed")) return;
-			e.preventDefault();
-			e.stopPropagation();
-			acc = 0;
-			setCompact(false);
-		}, true);
+	function buildFab() {
+		const active = nav.querySelector(".nav-item.is-active");
+		const b = document.createElement("button");
+		b.type = "button";
+		b.className = "bottom-nav pt-nav-fab";
+		b.setAttribute("aria-expanded", "false");
+		const label = active ? (active.getAttribute("aria-label") || "") : "";
+		b.setAttribute("aria-label", label ? "Navegación: " + label : "Abrir navegación");
+		b.setAttribute("data-i18n-en-aria-label", "Open navigation");
+		const svg = active && active.querySelector("svg");
+		b.innerHTML = svg ? svg.outerHTML : GRID_ICON;
+		nav.after(b);
+		return b;
 	}
 
 	function init() {
-		header = document.querySelector(".app-header");
-		setupNav();
-		if (!header && !nav) return;
-		injectStyle();
-		document.documentElement.classList.add("pt-sc");
-		lastY = window.scrollY || 0;
-		requestAnimationFrame(measureHeader);
-		if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeader).catch(() => {});
-		let rt = 0;
-		window.addEventListener("resize", () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(measureHeader); }, { passive: true });
-		document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-		window.PTScrollChrome.ready = true;
+		nav = document.querySelector(".bottom-nav:not(.pt-nav-fab)");
+		if (!nav || document.querySelector(".pt-nav-fab")) return;
+		fab = buildFab();
+		root.classList.add("pt-sc");
+
+		fab.addEventListener("click", () => setOpen(true));
+
+		// Tocar fuera de la barra solo la cierra: ese toque no activa lo que hay debajo.
+		let swallowClick = false;
+		document.addEventListener("pointerdown", (e) => {
+			if (!open) return;
+			if (nav.contains(e.target) || fab.contains(e.target)) return;
+			setOpen(false);
+			swallowClick = true;
+			setTimeout(() => { swallowClick = false; }, 600);
+		}, true);
+		document.addEventListener("click", (e) => {
+			if (!swallowClick) return;
+			swallowClick = false;
+			e.preventDefault();
+			e.stopPropagation();
+		}, true);
+		document.addEventListener("keydown", (e) => {
+			if (open && e.key === "Escape") { setOpen(false); fab.focus({ preventScroll: true }); }
+		});
+		window.addEventListener("scroll", () => {
+			if (open && Math.abs((window.scrollY || 0) - openY) > CLOSE_SCROLL) setOpen(false);
+		}, { passive: true });
+		// Al volver con el botón "atrás" (bfcache) la barra debe estar cerrada.
+		window.addEventListener("pageshow", () => setOpen(false));
 	}
 
 	window.PTScrollChrome = {
-		expand() { acc = 0; setCompact(false); },
-		collapse() { setCompact(true); },
-		remeasure: () => measureHeader(),
-		ready: false,
+		open: () => setOpen(true),
+		close: () => setOpen(false),
+		get isOpen() { return open; },
 	};
 
 	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
