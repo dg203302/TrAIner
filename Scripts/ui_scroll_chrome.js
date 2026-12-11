@@ -20,48 +20,50 @@ html .app-header .header-title { font-size: 21px !important; }
 html .app-header .header-user-status { display: none !important; }
 html .app-header .header-btn { width: 36px !important; height: 36px !important; }
 
-/* Barra completa: oculta hasta abrirla. */
-html.pt-sc .bottom-nav:not(.pt-nav-fab) {
-	opacity: 0;
-	visibility: hidden;
-	pointer-events: none;
-	transform: translateX(-50%) translateY(10px) scale(.86) !important;
-	transform-origin: 50% 100%;
-	transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
-}
-html.pt-sc.pt-nav-open .bottom-nav:not(.pt-nav-fab) {
-	opacity: 1;
-	visibility: visible;
-	pointer-events: auto;
-	transform: translateX(-50%) !important;
-	transition: opacity .16s ease, transform .26s ${EASE_OUT}, visibility 0s;
-}
+/* Barra completa y círculo flotante: solo en móvil (< 1024px). */
+@media (max-width: 1023px) {
+	html.pt-sc .bottom-nav:not(.pt-nav-fab) {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateX(-50%) translateY(10px) scale(.86) !important;
+		transform-origin: 50% 100%;
+		transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
+	}
+	html.pt-sc.pt-nav-open .bottom-nav:not(.pt-nav-fab) {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: translateX(-50%) !important;
+		transition: opacity .16s ease, transform .26s ${EASE_OUT}, visibility 0s;
+	}
 
-/* Círculo con la sección actual. */
-html.pt-sc .bottom-nav.pt-nav-fab {
-	width: 64px !important;
-	max-width: 64px !important;
-	height: 64px !important;
-	padding: 0 !important;
-	color: #fff;
-	cursor: pointer;
-	-webkit-tap-highlight-color: transparent;
-	transform: translateX(-50%) !important;
-	transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s;
+	/* Círculo con la sección actual. */
+	html.pt-sc .bottom-nav.pt-nav-fab {
+		width: 64px !important;
+		max-width: 64px !important;
+		height: 64px !important;
+		padding: 0 !important;
+		color: #fff;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transform: translateX(-50%) !important;
+		transition: opacity .16s ease, transform .2s ${EASE_OUT}, visibility 0s;
+	}
+	html.pt-sc .bottom-nav.pt-nav-fab svg {
+		width: 22px; height: 22px; flex: none;
+		stroke: currentColor; stroke-width: 2.1; fill: none;
+	}
+	html.pt-sc .bottom-nav.pt-nav-fab:active { transform: translateX(-50%) scale(.92) !important; }
+	html.pt-sc.pt-nav-open .bottom-nav.pt-nav-fab {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateX(-50%) scale(.7) !important;
+		transition: opacity .12s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
+	}
+	html.pt-sc .bottom-nav.pt-nav-animating { will-change: transform, opacity; }
 }
-html.pt-sc .bottom-nav.pt-nav-fab svg {
-	width: 22px; height: 22px; flex: none;
-	stroke: currentColor; stroke-width: 2.1; fill: none;
-}
-html.pt-sc .bottom-nav.pt-nav-fab:active { transform: translateX(-50%) scale(.92) !important; }
-html.pt-sc.pt-nav-open .bottom-nav.pt-nav-fab {
-	opacity: 0;
-	visibility: hidden;
-	pointer-events: none;
-	transform: translateX(-50%) scale(.7) !important;
-	transition: opacity .12s ease, transform .2s ${EASE_OUT}, visibility 0s linear .2s;
-}
-html.pt-sc .bottom-nav.pt-nav-animating { will-change: transform, opacity; }
 
 @media (prefers-reduced-motion: reduce) {
 	html.pt-sc .bottom-nav { transition: none !important; }
@@ -146,6 +148,13 @@ html.pt-sc .bottom-nav.pt-nav-animating { will-change: transform, opacity; }
 		}, { passive: true });
 		// Al volver con el botón "atrás" (bfcache) la barra debe estar cerrada.
 		window.addEventListener("pageshow", () => setOpen(false));
+		// Si el viewport pasa a escritorio (>= 1024px), cerrar el menú flotante móvil.
+		if (window.matchMedia) {
+			const deskMq = window.matchMedia("(min-width: 1024px)");
+			const closeOnDesk = (e) => { if (e.matches) setOpen(false); };
+			if (deskMq.addEventListener) deskMq.addEventListener("change", closeOnDesk);
+			else if (deskMq.addListener) deskMq.addListener(closeOnDesk);
+		}
 	}
 
 	window.PTScrollChrome = {

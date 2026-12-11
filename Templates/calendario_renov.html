@@ -18,7 +18,6 @@
     <script src="/Scripts/ui_scroll_chrome.js?v=2"></script>
     <script src="/Scripts/ui_idioma.js"></script>
     <script src="/Scripts/ui_novedades.js?v=2"></script>
-    <script src="/Scripts/spa_router.js"></script>
 
     <style>
         :root {
@@ -1604,7 +1603,430 @@
                 font-size: 20px;
             }
         }
+
+        /* ── WORKSPACES RESPONSIVOS (MÓVIL -> DESKTOP >= 1024px) ── */
+        .calendar-desktop-workspace,
+        .calendar-col-left,
+        .calendar-col-right,
+        .stats-desktop-workspace,
+        .stats-col-main,
+        .stats-col-side {
+            display: contents;
+        }
+
+        @media (min-width: 1024px) {
+            .calendar-desktop-workspace {
+                display: grid;
+                grid-template-columns: minmax(380px, 520px) minmax(260px, 1fr);
+                gap: 28px;
+                align-items: start;
+                width: 100%;
+            }
+
+            .calendar-col-left,
+            .calendar-col-right {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+            }
+
+            .cal-card {
+                border-radius: 24px;
+                padding: 22px 20px;
+                gap: 16px;
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            .cal-quick-stat-card {
+                border-radius: 20px;
+                padding: 16px 18px;
+                gap: 14px;
+                transition: all 0.2s ease;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .cal-quick-stat-card:hover {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: var(--bg-card-elevated);
+                transform: translateY(-2px);
+            }
+
+            .cal-quick-stat-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 14px;
+            }
+
+            .cal-activity-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-card);
+                border-radius: 22px;
+                padding: 22px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .cal-activity-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .cal-activity-tag {
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: var(--accent);
+            }
+
+            .cal-activity-badge {
+                font-size: 11.5px;
+                font-weight: 700;
+                color: var(--accent-green);
+                background: rgba(46, 213, 115, 0.12);
+                padding: 4px 10px;
+                border-radius: var(--radius-pill);
+                border: 1px solid rgba(46, 213, 115, 0.22);
+            }
+
+            .cal-activity-title {
+                font-size: 18px;
+                font-weight: 800;
+                color: #ffffff;
+                letter-spacing: -0.3px;
+                margin: 4px 0 0 0;
+            }
+
+            .cal-activity-desc {
+                font-size: 13px;
+                color: var(--text-secondary);
+                line-height: 1.5;
+                margin: 0;
+            }
+
+            .cal-activity-legend {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .cal-legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+
+            .cal-legend-dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+
+            .cal-legend-dot.has-workout {
+                background: var(--accent);
+                box-shadow: 0 0 8px rgba(157, 243, 255, 0.7);
+            }
+
+            .cal-legend-dot.is-today {
+                background: transparent;
+                border: 2px solid var(--accent);
+            }
+
+            .cal-legend-dot.is-rest {
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .stats-kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+
+            .stats-kpi-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 20px 18px;
+                gap: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .stats-kpi-card:hover {
+                transform: translateY(-2px);
+                border-color: rgba(157, 243, 255, 0.22);
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(157, 243, 255, 0.06);
+            }
+
+            .stats-kpi-badge {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .stats-kpi-badge.is-cal {
+                background: rgba(255, 107, 0, 0.12);
+                border-color: rgba(255, 107, 0, 0.25);
+                color: #ff8c38;
+            }
+
+            .stats-kpi-badge.is-time {
+                background: rgba(157, 243, 255, 0.12);
+                border-color: rgba(157, 243, 255, 0.25);
+                color: #9df3ff;
+            }
+
+            .stats-kpi-badge.is-days {
+                background: rgba(56, 225, 166, 0.12);
+                border-color: rgba(56, 225, 166, 0.25);
+                color: #38e1a6;
+            }
+
+            .stats-kpi-badge.is-streak {
+                background: rgba(255, 68, 102, 0.12);
+                border-color: rgba(255, 68, 102, 0.25);
+                color: #ff5277;
+            }
+
+            .stats-desktop-workspace {
+                display: grid;
+                grid-template-columns: 1.55fr 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+
+            .stats-col-main,
+            .stats-col-side {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .chart-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 22px 24px;
+                gap: 16px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+                transition: border-color 0.25s ease;
+            }
+
+            .chart-card:hover {
+                border-color: rgba(157, 243, 255, 0.2);
+            }
+
+            .chart-card-desc {
+                font-size: 12.5px;
+                color: var(--text-secondary);
+                margin-top: 2px;
+            }
+
+            .chart-canvas-wrap--bar {
+                height: 270px;
+                min-height: 250px;
+            }
+
+            .chart-canvas-wrap--donut {
+                height: 210px;
+                max-width: 210px;
+                margin: 0 auto;
+            }
+
+            .donut-legend-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 18px;
+                margin-top: 4px;
+            }
+
+            .donut-legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+
+            .donut-legend-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+            }
+
+            .donut-legend-dot.is-active {
+                background: var(--accent);
+                box-shadow: 0 0 8px rgba(157, 243, 255, 0.6);
+            }
+
+            .donut-legend-dot.is-rest {
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .stats-insights-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .stats-insights-header {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .stats-insights-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: rgba(157, 243, 255, 0.08);
+                border: 1px solid rgba(157, 243, 255, 0.22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--accent);
+                flex-shrink: 0;
+            }
+
+            .stats-insights-title {
+                font-size: 15px;
+                font-weight: 800;
+                color: #ffffff;
+                letter-spacing: -0.3px;
+            }
+
+            .stats-insights-desc {
+                font-size: 12.5px;
+                color: var(--text-secondary);
+                margin-top: 2px;
+            }
+
+            .stats-insights-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin-top: 4px;
+            }
+
+            .stats-insight-pill {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 14px;
+                padding: 12px 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .stats-insight-pill-label {
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+            }
+
+            .stats-insight-pill-val {
+                font-size: 13.5px;
+                font-weight: 800;
+                color: #ffffff;
+            }
+
+            .metrics-list-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 22px 24px;
+                gap: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .metrics-header-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 4px;
+            }
+
+            .metrics-badge-pro {
+                font-size: 11px;
+                font-weight: 800;
+                color: var(--accent);
+                background: rgba(157, 243, 255, 0.1);
+                border: 1px solid rgba(157, 243, 255, 0.2);
+                padding: 2px 8px;
+                border-radius: var(--radius-pill);
+                letter-spacing: 0.4px;
+            }
+
+            .metric-row {
+                padding: 11px 0;
+            }
+
+            .modal-sheet-backdrop {
+                background: rgba(0, 0, 0, 0.76);
+                align-items: center;
+                padding: 24px;
+            }
+
+            .modal-sheet-panel {
+                max-width: 780px;
+                border-radius: 28px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                padding: 28px 32px;
+                gap: 18px;
+                box-shadow: 0 28px 80px rgba(0, 0, 0, 0.96), 0 0 35px rgba(157, 243, 255, 0.05);
+                transform: scale(0.96);
+                max-height: 86vh;
+            }
+
+            .modal-sheet-backdrop.is-open .modal-sheet-panel {
+                transform: scale(1);
+            }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1140px) {
+            .calendar-desktop-workspace,
+            .stats-desktop-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-insights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="/Styles/app_shell.css?v=1">
     <link rel="stylesheet" href="/Styles/anuncio_fijo.css?v=2">
     <script src="/Scripts/anuncio_fijo.js?v=2" defer></script>
 </head>
@@ -1628,6 +2050,87 @@
         </div>
     </div>
 
+    <!-- ── SIDEBAR DESKTOP FIJA (>= 1024px) ── -->
+    <aside class="desktop-sidebar">
+        <div>
+            <div class="desktop-sidebar-brand">
+                <img src="/Icons/2.png" alt="TrAIner Logo" class="desktop-sidebar-logo">
+                <div>
+                    <div class="desktop-sidebar-title">TrAIner</div>
+                    <div class="desktop-sidebar-sub">Fitness & Nutrition AI</div>
+                </div>
+                <span class="desktop-sidebar-tag">PRO</span>
+            </div>
+
+            <nav class="desktop-nav-menu">
+                <a href="/Templates/dashboard.html" class="desktop-nav-link" aria-label="Inicio" data-i18n-en-aria-label="Home">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                    </svg>
+                    <span data-i18n-en="Home">Inicio</span>
+                </a>
+
+                <a href="/Templates/calendario_renov.html" class="desktop-nav-link is-active" aria-label="Calendario" data-i18n-en-aria-label="Calendar">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="/Templates/plan_entreno.html" class="desktop-nav-link" aria-label="Plan de Entreno" data-i18n-en-aria-label="Workout Plan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6.5 6.5 11 11"></path>
+                        <path d="m21 21-1-1"></path>
+                        <path d="m3 3 1 1"></path>
+                        <path d="m18 22 4-4"></path>
+                        <path d="m2 6 4-4"></path>
+                        <path d="m3 10 7-7"></path>
+                        <path d="m14 21 7-7"></path>
+                    </svg>
+                    <span>Plan de Entreno</span>
+                </a>
+
+                <a href="/Templates/plan_alimentacion.html" class="desktop-nav-link" aria-label="Alimentación" data-i18n-en-aria-label="Nutrition">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                        <path d="M7 2v20"></path>
+                        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                    </svg>
+                    <span>Alimentación</span>
+                </a>
+
+                <a href="/Templates/chatbot.html" class="desktop-nav-link" aria-label="Chat" data-i18n-en-aria-label="Chat">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span data-i18n-en="Chat">Chat</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="desktop-sidebar-footer">
+            <a href="/Templates/config.html" class="desktop-user-profile" title="Ajustes y Perfil">
+                <div class="desktop-user-avatar-wrap">
+                    <img id="sidebar-user-avatar"
+                        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y"
+                        alt="Foto de perfil" class="desktop-user-avatar">
+                    <span class="desktop-user-dot"></span>
+                </div>
+                <div class="desktop-user-info">
+                    <span class="desktop-user-name" id="sidebar-username-text">Atleta</span>
+                    <span class="desktop-user-sub">Registro Mensual</span>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="desktop-main-wrap">
     <div class="app-container">
         <!-- HEADER FLOTANTE -->
         <header class="app-header">
@@ -1635,7 +2138,8 @@
                 <h1 class="header-title" data-i18n-en="Calendar">Calendario</h1>
                 <div class="header-user-status" id="header-user-status">
                     <span class="header-user-dot"></span>
-                    <span id="header-username-text">Sincronizando...</span>
+                    <span class="mobile-only" id="header-username-text">Sincronizando...</span>
+                    <span class="desktop-only">Historial de sesiones y consistencia</span>
                 </div>
             </div>
 
@@ -1678,103 +2182,137 @@
 
             <!-- 2. VISTA CALENDARIO -->
             <section class="tab-view" id="view-calendar">
-                <!-- Tarjeta del Calendario Mensual -->
-                <div class="cal-card">
-                    <!-- Cabecera del Mes -->
-                    <div class="cal-header">
-                        <div class="cal-month-title-wrap">
-                            <span class="cal-month-title" id="cal-month-name">Septiembre</span>
-                            <span class="cal-month-year" id="cal-year-num">2026</span>
-                        </div>
-                        <div class="cal-nav-actions">
-                            <button class="cal-today-pill" id="btn-cal-today" title="Ir al mes actual">Hoy</button>
-                            <button class="cal-nav-btn" id="btn-cal-prev" aria-label="Mes anterior">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="m15 18-6-6 6-6"></path>
-                                </svg>
-                            </button>
-                            <button class="cal-nav-btn" id="btn-cal-next" aria-label="Mes siguiente">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="m9 18 6-6-6-6"></path>
-                                </svg>
-                            </button>
+                <div class="calendar-desktop-workspace">
+                    <div class="calendar-col-left">
+                        <!-- Tarjeta del Calendario Mensual -->
+                        <div class="cal-card">
+                            <!-- Cabecera del Mes -->
+                            <div class="cal-header">
+                                <div class="cal-month-title-wrap">
+                                    <span class="cal-month-title" id="cal-month-name">Septiembre</span>
+                                    <span class="cal-month-year" id="cal-year-num">2026</span>
+                                </div>
+                                <div class="cal-nav-actions">
+                                    <button class="cal-today-pill" id="btn-cal-today" title="Ir al mes actual">Hoy</button>
+                                    <button class="cal-nav-btn" id="btn-cal-prev" aria-label="Mes anterior">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="m15 18-6-6 6-6"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="cal-nav-btn" id="btn-cal-next" aria-label="Mes siguiente">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="m9 18 6-6-6-6"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Fila de nombres de días -->
+                            <div class="cal-weekdays-row" id="cal-weekdays-row">
+                                <span class="cal-weekday-label" data-i18n-en="M">L</span>
+                                <span class="cal-weekday-label" data-i18n-en="T">M</span>
+                                <span class="cal-weekday-label" data-i18n-en="W">X</span>
+                                <span class="cal-weekday-label" data-i18n-en="T">J</span>
+                                <span class="cal-weekday-label" data-i18n-en="F">V</span>
+                                <span class="cal-weekday-label" data-i18n-en="S">S</span>
+                                <span class="cal-weekday-label" data-i18n-en="S">D</span>
+                            </div>
+
+                            <!-- Cuadrícula de días -->
+                            <div class="cal-grid" id="cal-days-grid">
+                                <!-- Generado dinámicamente por JavaScript -->
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Fila de nombres de días -->
-                    <div class="cal-weekdays-row" id="cal-weekdays-row">
-                        <span class="cal-weekday-label" data-i18n-en="M">L</span>
-                        <span class="cal-weekday-label" data-i18n-en="T">M</span>
-                        <span class="cal-weekday-label" data-i18n-en="W">X</span>
-                        <span class="cal-weekday-label" data-i18n-en="T">J</span>
-                        <span class="cal-weekday-label" data-i18n-en="F">V</span>
-                        <span class="cal-weekday-label" data-i18n-en="S">S</span>
-                        <span class="cal-weekday-label" data-i18n-en="S">D</span>
-                    </div>
+                    <div class="calendar-col-right">
+                        <!-- Resumen Rápido Mensual -->
+                        <div class="cal-month-quick-stats">
+                            <div class="cal-quick-stat-card">
+                                <div class="cal-quick-stat-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="cal-quick-stat-info">
+                                    <span class="cal-quick-stat-val" id="quick-stat-days">0 días</span>
+                                    <span class="cal-quick-stat-lbl">Entrenados este mes</span>
+                                </div>
+                            </div>
 
-                    <!-- Cuadrícula de días -->
-                    <div class="cal-grid" id="cal-days-grid">
-                        <!-- Generado dinámicamente por JavaScript -->
-                    </div>
-                </div>
+                            <div class="cal-quick-stat-card">
+                                <div class="cal-quick-stat-icon is-streak">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div class="cal-quick-stat-info">
+                                    <span class="cal-quick-stat-val" id="quick-stat-streak">0 días</span>
+                                    <span class="cal-quick-stat-lbl">Racha actual</span>
+                                </div>
+                            </div>
 
-                <!-- Resumen Rápido Mensual -->
-                <div class="cal-month-quick-stats">
-                    <div class="cal-quick-stat-card">
-                        <div class="cal-quick-stat-icon">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12 6 12 12 16 14"></polyline>
-                            </svg>
-                        </div>
-                        <div class="cal-quick-stat-info">
-                            <span class="cal-quick-stat-val" id="quick-stat-days">0 días</span>
-                            <span class="cal-quick-stat-lbl">Entrenados este mes</span>
-                        </div>
-                    </div>
+                            <div class="cal-quick-stat-card">
+                                <div class="cal-quick-stat-icon is-cal">
+                                    <svg viewBox="0 0 24 24">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="cal-quick-stat-info">
+                                    <span class="cal-quick-stat-val" id="quick-stat-calories">0 kcal</span>
+                                    <span class="cal-quick-stat-lbl">Calorías quemadas</span>
+                                </div>
+                            </div>
 
-                    <div class="cal-quick-stat-card">
-                        <div class="cal-quick-stat-icon is-streak">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z">
-                                </path>
-                            </svg>
+                            <div class="cal-quick-stat-card">
+                                <div class="cal-quick-stat-icon is-time">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 2v4"></path>
+                                        <path d="M12 18v4"></path>
+                                        <path d="M4.93 4.93l2.83 2.83"></path>
+                                        <path d="M16.24 16.24l2.83 2.83"></path>
+                                        <path d="M2 12h4"></path>
+                                        <path d="M18 12h4"></path>
+                                        <path d="M4.93 19.07l2.83-2.83"></path>
+                                        <path d="M16.24 7.76l2.83-2.83"></path>
+                                    </svg>
+                                </div>
+                                <div class="cal-quick-stat-info">
+                                    <span class="cal-quick-stat-val" id="quick-stat-minutes">0 min</span>
+                                    <span class="cal-quick-stat-lbl">Tiempo acumulado</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="cal-quick-stat-info">
-                            <span class="cal-quick-stat-val" id="quick-stat-streak">0 días</span>
-                            <span class="cal-quick-stat-lbl">Racha actual</span>
-                        </div>
-                    </div>
 
-                    <div class="cal-quick-stat-card">
-                        <div class="cal-quick-stat-icon is-cal">
-                            <svg viewBox="0 0 24 24">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                            </svg>
-                        </div>
-                        <div class="cal-quick-stat-info">
-                            <span class="cal-quick-stat-val" id="quick-stat-calories">0 kcal</span>
-                            <span class="cal-quick-stat-lbl">Calorías quemadas</span>
-                        </div>
-                    </div>
-
-                    <div class="cal-quick-stat-card">
-                        <div class="cal-quick-stat-icon is-time">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 2v4"></path>
-                                <path d="M12 18v4"></path>
-                                <path d="M4.93 4.93l2.83 2.83"></path>
-                                <path d="M16.24 16.24l2.83 2.83"></path>
-                                <path d="M2 12h4"></path>
-                                <path d="M18 12h4"></path>
-                                <path d="M4.93 19.07l2.83-2.83"></path>
-                                <path d="M16.24 7.76l2.83-2.83"></path>
-                            </svg>
-                        </div>
-                        <div class="cal-quick-stat-info">
-                            <span class="cal-quick-stat-val" id="quick-stat-minutes">0 min</span>
-                            <span class="cal-quick-stat-lbl">Tiempo acumulado</span>
+                        <!-- Tarjeta de Consistencia y Leyenda (solo escritorio >= 1024px) -->
+                        <div class="cal-activity-card desktop-only">
+                            <div class="cal-activity-header">
+                                <div>
+                                    <span class="cal-activity-tag">REGISTRO DE CONSISTENCIA</span>
+                                    <h3 class="cal-activity-title">Seguimiento de Entrenamientos</h3>
+                                </div>
+                                <span class="cal-activity-badge">● Sincronizado</span>
+                            </div>
+                            <p class="cal-activity-desc">
+                                Selecciona cualquier día del calendario para revisar en detalle el volumen ejecutado, series, repeticiones completadas y calorías estimadas.
+                            </p>
+                            <div class="cal-activity-legend">
+                                <div class="cal-legend-item">
+                                    <span class="cal-legend-dot has-workout"></span>
+                                    <span>Sesión completada</span>
+                                </div>
+                                <div class="cal-legend-item">
+                                    <span class="cal-legend-dot is-today"></span>
+                                    <span>Día de hoy</span>
+                                </div>
+                                <div class="cal-legend-item">
+                                    <span class="cal-legend-dot is-rest"></span>
+                                    <span>Día de descanso</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1784,10 +2322,10 @@
             <section class="tab-view is-hidden" id="view-stats">
                 <!-- Grid de 4 KPIs -->
                 <div class="stats-kpi-grid">
-                    <div class="stats-kpi-card">
+                    <div class="stats-kpi-card stats-kpi-card--cal">
                         <div class="stats-kpi-top">
                             <span class="stats-kpi-title">Calorías Totales</span>
-                            <div class="stats-kpi-badge">
+                            <div class="stats-kpi-badge is-cal">
                                 <svg viewBox="0 0 24 24">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                                 </svg>
@@ -1797,10 +2335,10 @@
                         <span class="stats-kpi-sub" id="kpi-avg-calories">Promedio: 0 kcal/día</span>
                     </div>
 
-                    <div class="stats-kpi-card">
+                    <div class="stats-kpi-card stats-kpi-card--time">
                         <div class="stats-kpi-top">
                             <span class="stats-kpi-title">Minutos Activos</span>
-                            <div class="stats-kpi-badge">
+                            <div class="stats-kpi-badge is-time">
                                 <svg viewBox="0 0 24 24">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <polyline points="12 6 12 12 16 14"></polyline>
@@ -1811,10 +2349,10 @@
                         <span class="stats-kpi-sub" id="kpi-avg-minutes">Promedio: 0 min/día</span>
                     </div>
 
-                    <div class="stats-kpi-card">
+                    <div class="stats-kpi-card stats-kpi-card--days">
                         <div class="stats-kpi-top">
                             <span class="stats-kpi-title">Días Activos</span>
-                            <div class="stats-kpi-badge">
+                            <div class="stats-kpi-badge is-days">
                                 <svg viewBox="0 0 24 24">
                                     <rect x="3" y="4" width="18" height="18" rx="2"></rect>
                                     <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -1826,10 +2364,10 @@
                         <span class="stats-kpi-sub" id="kpi-pct-active">0% del mes</span>
                     </div>
 
-                    <div class="stats-kpi-card">
+                    <div class="stats-kpi-card stats-kpi-card--streak">
                         <div class="stats-kpi-top">
                             <span class="stats-kpi-title">Racha Máxima</span>
-                            <div class="stats-kpi-badge">
+                            <div class="stats-kpi-badge is-streak">
                                 <svg viewBox="0 0 24 24">
                                     <path
                                         d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z">
@@ -1842,55 +2380,114 @@
                     </div>
                 </div>
 
-                <!-- Gráfico de Actividad Diaria -->
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h3 class="chart-card-title">Actividad Diaria</h3>
-                        <span class="chart-card-tag" id="chart-tag-month">Minutos / Día</span>
-                    </div>
-                    <div class="chart-canvas-wrap">
-                        <canvas id="chart-canvas-bar"></canvas>
-                    </div>
-                </div>
+                <div class="stats-desktop-workspace">
+                    <div class="stats-col-main">
+                        <!-- Gráfico de Actividad Diaria -->
+                        <div class="chart-card chart-card--bar">
+                            <div class="chart-card-header">
+                                <div>
+                                    <h3 class="chart-card-title">Actividad Diaria</h3>
+                                    <p class="chart-card-desc desktop-only">Minutos dedicados a cada sesión del mes</p>
+                                </div>
+                                <span class="chart-card-tag" id="chart-tag-month">Minutos / Día</span>
+                            </div>
+                            <div class="chart-canvas-wrap chart-canvas-wrap--bar">
+                                <canvas id="chart-canvas-bar"></canvas>
+                            </div>
+                        </div>
 
-                <!-- Gráfico Donut Días Activos vs Descanso -->
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h3 class="chart-card-title">Días Activos vs Descanso</h3>
-                        <span class="chart-card-tag">Mes en Curso</span>
+                        <!-- Tarjeta de Consistencia y Rendimiento Atlético (solo escritorio >= 1024px) -->
+                        <div class="stats-insights-card desktop-only">
+                            <div class="stats-insights-header">
+                                <div class="stats-insights-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                        <path d="M4 22h16"></path>
+                                        <path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path>
+                                        <path d="M14 14.66V17c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-2.34"></path>
+                                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="stats-insights-title">Constancia y Rendimiento Atlético</h4>
+                                    <p class="stats-insights-desc">Análisis inteligente de tu volumen de entrenamiento acumulado</p>
+                                </div>
+                            </div>
+                            <div class="stats-insights-grid">
+                                <div class="stats-insight-pill">
+                                    <span class="stats-insight-pill-label">Frecuencia Semanal</span>
+                                    <strong class="stats-insight-pill-val">4 - 5 sesiones</strong>
+                                </div>
+                                <div class="stats-insight-pill">
+                                    <span class="stats-insight-pill-label">Objetivo de Recuperación</span>
+                                    <strong class="stats-insight-pill-val">Óptimo (48h entre grupos)</strong>
+                                </div>
+                                <div class="stats-insight-pill">
+                                    <span class="stats-insight-pill-label">Sobrecarga Progresiva</span>
+                                    <strong class="stats-insight-pill-val">+2.5% a +5% de carga</strong>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="chart-canvas-wrap chart-canvas-wrap--donut">
-                        <canvas id="chart-canvas-donut"></canvas>
-                    </div>
-                </div>
 
-                <!-- Métricas Detalladas de Rendimiento y Consistencia -->
-                <div class="metrics-list-card">
-                    <span class="metrics-section-title">Rendimiento & Proyección</span>
-                    
-                    <div class="metric-row">
-                        <span class="metric-lbl">Mejor Día del Mes</span>
-                        <span class="metric-val is-accent" id="detail-best-day">N/A</span>
-                    </div>
+                    <div class="stats-col-side">
+                        <!-- Gráfico Donut Días Activos vs Descanso -->
+                        <div class="chart-card chart-card--donut">
+                            <div class="chart-card-header">
+                                <div>
+                                    <h3 class="chart-card-title">Días Activos vs Descanso</h3>
+                                    <p class="chart-card-desc desktop-only">Equilibrio mensual de trabajo y reposo</p>
+                                </div>
+                                <span class="chart-card-tag">Mes en Curso</span>
+                            </div>
+                            <div class="chart-canvas-wrap chart-canvas-wrap--donut">
+                                <canvas id="chart-canvas-donut"></canvas>
+                            </div>
+                            <div class="donut-legend-row desktop-only">
+                                <div class="donut-legend-item">
+                                    <span class="donut-legend-dot is-active"></span>
+                                    <span>Entrenados</span>
+                                </div>
+                                <div class="donut-legend-item">
+                                    <span class="donut-legend-dot is-rest"></span>
+                                    <span>Descanso</span>
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="metric-row">
-                        <span class="metric-lbl">Eficiencia Calórica</span>
-                        <span class="metric-val is-purple" id="detail-efficiency">0 kcal/min</span>
-                    </div>
+                        <!-- Métricas Detalladas de Rendimiento y Consistencia -->
+                        <div class="metrics-list-card">
+                            <div class="metrics-header-wrap">
+                                <span class="metrics-section-title">Rendimiento & Proyección</span>
+                                <span class="metrics-badge-pro desktop-only">Métricas Clave</span>
+                            </div>
 
-                    <div class="metric-row">
-                        <span class="metric-lbl">Tendencia Semanal</span>
-                        <span class="metric-val is-green" id="detail-weekly-trend">Sin datos</span>
-                    </div>
+                            <div class="metric-row">
+                                <span class="metric-lbl">Mejor Día del Mes</span>
+                                <span class="metric-val is-accent" id="detail-best-day">N/A</span>
+                            </div>
 
-                    <div class="metric-row">
-                        <span class="metric-lbl">Variación vs Mes Previo</span>
-                        <span class="metric-val" id="detail-monthly-variation">N/A</span>
-                    </div>
+                            <div class="metric-row">
+                                <span class="metric-lbl">Eficiencia Calórica</span>
+                                <span class="metric-val is-purple" id="detail-efficiency">0 kcal/min</span>
+                            </div>
 
-                    <div class="metric-row">
-                        <span class="metric-lbl">Ritmo Proyectado (Cierre)</span>
-                        <span class="metric-val is-accent" id="detail-projected-calories">0 kcal</span>
+                            <div class="metric-row">
+                                <span class="metric-lbl">Tendencia Semanal</span>
+                                <span class="metric-val is-green" id="detail-weekly-trend">Sin datos</span>
+                            </div>
+
+                            <div class="metric-row">
+                                <span class="metric-lbl">Variación vs Mes Previo</span>
+                                <span class="metric-val" id="detail-monthly-variation">N/A</span>
+                            </div>
+
+                            <div class="metric-row">
+                                <span class="metric-lbl">Ritmo Proyectado (Cierre)</span>
+                                <span class="metric-val is-accent" id="detail-projected-calories">0 kcal</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1920,6 +2517,7 @@
                 </div>
             </section>
         </main>
+    </div>
     </div>
 
     <!-- ── MODAL BOTTOM-SHEET: DETALLE DEL DÍA ── -->
@@ -2445,14 +3043,12 @@
 
                 const metaName = currentUser.user_metadata?.full_name || currentUser.email?.split("@")[0] || "Atleta";
                 localStorage.setItem("username_usuario", metaName);
-                const userHeader = document.getElementById("header-username-text");
-                if (userHeader) userHeader.textContent = metaName;
+                document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach((el) => { el.textContent = metaName; });
 
                 const metaAvatar = currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture;
                 if (metaAvatar) {
                     localStorage.setItem("avatar_usuario", metaAvatar);
-                    const userAvatar = document.getElementById("header-user-avatar");
-                    if (userAvatar) userAvatar.src = metaAvatar;
+                    document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((el) => { el.src = metaAvatar; });
                 }
             } else {
                 const localId = localStorage.getItem("id_usuario");
@@ -3220,9 +3816,9 @@
         async function initApp() {
             // 1. Mostrar datos de usuario cacheados de inmediato
             const cachedName = localStorage.getItem("username_usuario");
-            if (cachedName) document.getElementById("header-username-text").textContent = cachedName;
+            if (cachedName) document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach((el) => { el.textContent = cachedName; });
             const cachedAvatar = localStorage.getItem("avatar_usuario");
-            if (cachedAvatar) document.getElementById("header-user-avatar").src = cachedAvatar;
+            if (cachedAvatar) document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((el) => { el.src = cachedAvatar; });
 
             // 2. Cargar caché local inmediato de entrenamientos para evitar pantalla en blanco
             registros = leerRegistrosLocales();

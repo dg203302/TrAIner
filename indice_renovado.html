@@ -32,7 +32,6 @@
     <!-- Scripts auxiliares -->
     <script src="/Scripts/ui_idioma.js"></script>
     <script src="/Scripts/catalogo_ui.js?v=2"></script>
-    <script src="/Scripts/spa_router.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
@@ -1257,9 +1256,7 @@
             try {
                 const { data: { session } } = await supabase.auth.getSession();
                 if (session && session.user) {
-                    const isDesktop = (window.matchMedia && window.matchMedia("(min-width: 1024px)").matches) || window.innerWidth >= 1024;
-                    localStorage.setItem("trainer_screen_mode", isDesktop ? "desktop" : "mobile");
-                    window.location.href = isDesktop ? "/Templates_Pantalla_Ancha/dashboard_desktop.html" : "/Templates/dashboard.html";
+                    window.location.href = "/Templates/dashboard.html";
                 }
             } catch (err) {
                 console.warn("Aviso comprobando sesión previa:", err);

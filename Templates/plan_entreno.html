@@ -22,7 +22,6 @@
     <script src="/Scripts/planes_multi.js?v=1"></script>
     <script src="/Scripts/exportar_plan.js?v=1"></script>
     <script src="/Scripts/ui_resena.js?v=1"></script>
-    <script src="/Scripts/spa_router.js"></script>
 
     <style>
         :root {
@@ -2582,7 +2581,350 @@
                 font-size: 12px;
             }
         }
+
+        /* ── WORKSPACE Y MODALES RESPONSIVOS (MÓVIL -> DESKTOP >= 1024px) ── */
+        .workout-desktop-workspace,
+        .workout-desktop-aside,
+        .workout-desktop-main,
+        .day-focus-desktop-banner,
+        .exercise-modal-desktop-grid,
+        .exercise-modal-left-col {
+            display: contents;
+        }
+
+        .day-focus-desktop-banner[hidden],
+        .workout-desktop-main-header[hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 1023px) {
+            .page-content .pt-ad-container {
+                order: 9;
+            }
+
+            .exercise-modal-left-col .ex-metrics-3grid {
+                margin-top: 14px;
+            }
+
+            .exercise-detail-body.exercise-modal-right-col {
+                margin-top: 10px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .workout-desktop-workspace {
+                display: grid;
+                grid-template-columns: 360px 1fr;
+                gap: 32px;
+                align-items: start;
+                width: 100%;
+            }
+
+            .workout-desktop-aside {
+                position: sticky;
+                top: 88px;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                min-width: 0;
+            }
+
+            .workout-desktop-main {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                min-width: 0;
+                width: 100%;
+            }
+
+            .workout-desktop-main-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-bottom: 12px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .workout-section-title {
+                font-size: 20px;
+                font-weight: 800;
+                color: #ffffff;
+                letter-spacing: -0.4px;
+                margin: 0;
+            }
+
+            .workout-section-sub {
+                font-size: 13px;
+                color: var(--text-secondary);
+                margin: 3px 0 0 0;
+            }
+
+            .days-nav-wrapper {
+                background: var(--bg-card);
+                border: 1px solid var(--border-card);
+                border-radius: 22px;
+                padding: 16px;
+            }
+
+            .days-scroll-container {
+                flex-direction: column;
+                gap: 8px;
+                overflow-x: hidden;
+                overflow-y: auto;
+                max-height: 280px;
+                padding: 2px 6px 4px 2px;
+                scrollbar-width: thin;
+            }
+
+            .days-scroll-container::-webkit-scrollbar {
+                display: block;
+                width: 4px;
+            }
+
+            .days-scroll-container::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 4px;
+            }
+
+            .day-tab-pill {
+                width: 100%;
+                min-width: 0;
+                flex-shrink: 1;
+                background: rgba(20, 22, 28, 0.7);
+                border-radius: 14px;
+                padding: 10px 14px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .day-tab-pill:hover {
+                background: var(--bg-card-elevated);
+                border-color: rgba(157, 243, 255, 0.28);
+                transform: translateX(4px);
+            }
+
+            .day-tab-pill.is-active {
+                background: #ffffff;
+                border-color: #ffffff;
+                box-shadow: 0 6px 18px rgba(255, 255, 255, 0.16), 0 0 16px rgba(157, 243, 255, 0.15);
+                transform: translateX(4px);
+            }
+
+            .day-tab-pill .day-pill-focus {
+                max-width: 160px;
+                text-align: right;
+            }
+
+            .day-tab-pill.is-active .day-pill-focus {
+                color: #3b4252;
+            }
+
+            .day-focus-desktop-banner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                background: var(--bg-card);
+                border: 1px solid var(--border-card);
+                border-radius: 22px;
+                padding: 18px 24px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+                width: 100%;
+                box-sizing: border-box;
+                transition: all 0.2s ease;
+            }
+
+            .day-focus-desktop-banner:hover {
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+
+            .day-focus-header {
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                padding: 0;
+                gap: 16px;
+                flex: 1;
+                min-width: 0;
+            }
+
+            .day-focus-indicator-wrap {
+                position: relative;
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .day-focus-indicator-svg {
+                width: 100%;
+                height: 100%;
+                transform: rotate(-90deg);
+            }
+
+            .day-focus-indicator-bg {
+                fill: none;
+                stroke: rgba(255, 255, 255, 0.08);
+                stroke-width: 4;
+            }
+
+            .day-focus-indicator-progress {
+                fill: none;
+                stroke: var(--accent);
+                stroke-width: 4;
+                stroke-dasharray: 157;
+                stroke-dashoffset: 40;
+                stroke-linecap: round;
+            }
+
+            .day-focus-indicator-num {
+                position: absolute;
+                font-size: 17px;
+                font-weight: 800;
+                color: #ffffff;
+            }
+
+            .day-focus-title {
+                font-size: 20px;
+                letter-spacing: -0.4px;
+                line-height: 1.2;
+                margin: 0;
+            }
+
+            .day-action-container {
+                width: auto;
+                flex-shrink: 0;
+            }
+
+            .btn-log-workout-main {
+                width: auto;
+                display: inline-flex;
+                padding: 12px 24px;
+                font-size: 14px;
+                box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+                white-space: nowrap;
+            }
+
+            .btn-log-workout-main:hover {
+                background: #e2e5ea;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 24px rgba(255, 255, 255, 0.22);
+            }
+
+            .exercises-list-wrapper {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 22px;
+            }
+
+            .exercise-card-square {
+                border-radius: 22px;
+                padding: 16px;
+                min-height: 260px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            }
+
+            .exercise-card-square:hover {
+                background: #1a1d24;
+                border-color: rgba(157, 243, 255, 0.35);
+                transform: translateY(-4px);
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(157, 243, 255, 0.08);
+            }
+
+            .exercise-square-gif-wrap {
+                height: 160px;
+                border-radius: 16px;
+            }
+
+            .ios-drum-modal-backdrop {
+                background: rgba(0, 0, 0, 0.78);
+                align-items: center;
+                padding: 24px;
+            }
+
+            .ios-drum-sheet {
+                max-width: 860px;
+                background: #0d0f14;
+                border-radius: 28px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 28px 32px;
+                box-shadow: 0 32px 80px rgba(0, 0, 0, 0.95), 0 0 30px rgba(157, 243, 255, 0.06);
+                transform: scale(0.96);
+                max-height: 88vh;
+                scrollbar-width: thin;
+            }
+
+            .ios-drum-modal-backdrop.is-open .ios-drum-sheet {
+                transform: scale(1);
+            }
+
+            #modal-exercise-sheet {
+                max-width: 900px;
+            }
+
+            #modal-log-workout-sheet {
+                max-width: 760px;
+            }
+
+            #modal-ai-generator-sheet,
+            #modal-manual-edit-sheet {
+                max-width: 860px;
+            }
+
+            .exercise-modal-desktop-grid {
+                display: grid;
+                grid-template-columns: 360px 1fr;
+                gap: 28px;
+                align-items: start;
+                margin-top: 10px;
+            }
+
+            .exercise-modal-left-col {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .exercise-detail-body.exercise-modal-right-col {
+                margin-top: 0;
+                padding-bottom: 0;
+                gap: 12px;
+                max-height: 520px;
+                overflow-y: auto;
+                padding-right: 6px;
+                scrollbar-width: thin;
+            }
+
+            .exercise-modal-right-col::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            .exercise-modal-right-col::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 4px;
+            }
+
+            .modal-gif-wrapper {
+                height: 280px;
+                border-radius: 20px;
+            }
+
+            .catalog-picker-box {
+                max-height: 480px;
+            }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1180px) {
+            .workout-desktop-workspace {
+                grid-template-columns: 300px 1fr;
+                gap: 22px;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="/Styles/app_shell.css?v=1">
     <link rel="stylesheet" href="/Styles/anuncio_fijo.css?v=2">
     <script src="/Scripts/anuncio_fijo.js?v=2" defer></script>
 </head>
@@ -2606,6 +2948,87 @@
         </div>
     </div>
 
+    <!-- ── SIDEBAR DESKTOP FIJA (>= 1024px) ── -->
+    <aside class="desktop-sidebar">
+        <div>
+            <div class="desktop-sidebar-brand">
+                <img src="/Icons/2.png" alt="TrAIner Logo" class="desktop-sidebar-logo">
+                <div>
+                    <div class="desktop-sidebar-title">TrAIner</div>
+                    <div class="desktop-sidebar-sub">Fitness & Nutrition AI</div>
+                </div>
+                <span class="desktop-sidebar-tag">PRO</span>
+            </div>
+
+            <nav class="desktop-nav-menu">
+                <a href="/Templates/dashboard.html" class="desktop-nav-link" aria-label="Inicio" data-i18n-en-aria-label="Home">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                    </svg>
+                    <span data-i18n-en="Home">Inicio</span>
+                </a>
+
+                <a href="/Templates/calendario_renov.html" class="desktop-nav-link" aria-label="Calendario" data-i18n-en-aria-label="Calendar">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="/Templates/plan_entreno.html" class="desktop-nav-link is-active" aria-label="Plan de Entreno" data-i18n-en-aria-label="Workout Plan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6.5 6.5 11 11"></path>
+                        <path d="m21 21-1-1"></path>
+                        <path d="m3 3 1 1"></path>
+                        <path d="m18 22 4-4"></path>
+                        <path d="m2 6 4-4"></path>
+                        <path d="m3 10 7-7"></path>
+                        <path d="m14 21 7-7"></path>
+                    </svg>
+                    <span>Plan de Entreno</span>
+                </a>
+
+                <a href="/Templates/plan_alimentacion.html" class="desktop-nav-link" aria-label="Alimentación" data-i18n-en-aria-label="Nutrition">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                        <path d="M7 2v20"></path>
+                        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                    </svg>
+                    <span>Alimentación</span>
+                </a>
+
+                <a href="/Templates/chatbot.html" class="desktop-nav-link" aria-label="Chat" data-i18n-en-aria-label="Chat">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span data-i18n-en="Chat">Chat</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="desktop-sidebar-footer">
+            <a href="/Templates/config.html" class="desktop-user-profile" title="Ajustes y Perfil">
+                <div class="desktop-user-avatar-wrap">
+                    <img id="sidebar-user-avatar"
+                        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y"
+                        alt="Foto de perfil" class="desktop-user-avatar">
+                    <span class="desktop-user-dot"></span>
+                </div>
+                <div class="desktop-user-info">
+                    <span class="desktop-user-name" id="sidebar-username-text">Atleta</span>
+                    <span class="desktop-user-sub">Plan Activo</span>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="desktop-main-wrap">
     <div class="app-container">
         <!-- HEADER FLOTANTE / STICKY -->
         <header class="app-header">
@@ -2613,7 +3036,8 @@
                 <h1 class="header-title" data-i18n-en="Workout Plan">Plan de Entreno</h1>
                 <div class="header-user-status" id="header-user-status">
                     <span class="header-user-dot"></span>
-                    <span id="header-username-text">Sincronizando...</span>
+                    <span class="mobile-only" id="header-username-text">Sincronizando...</span>
+                    <span class="desktop-only">Rutinas personalizadas y progresión</span>
                 </div>
             </div>
 
@@ -2631,80 +3055,103 @@
         <!-- CONTENIDO PRINCIPAL: PLAN DE ENTRENAMIENTO      -->
         <!-- ═══════════════════════════════════════════════ -->
         <main class="page-content" id="page-content">
-
-            <!-- 1. HERO CARD DEL PLAN O EMPTY STATE -->
-            <div id="plan-hero-container">
-                <div class="plan-hero-card">
-                    <div class="plan-hero-top">
-                        <span class="plan-badge-tag highlight" id="hero-badge-tag">Cargando rutina...</span>
+            <div class="workout-desktop-workspace">
+                <!-- PANEL LATERAL DE CONTROL EN DESKTOP: Hero, Selector de Días y Publicidad -->
+                <aside class="workout-desktop-aside">
+                    <!-- 1. HERO CARD DEL PLAN O EMPTY STATE -->
+                    <div id="plan-hero-container">
+                        <div class="plan-hero-card">
+                            <div class="plan-hero-top">
+                                <span class="plan-badge-tag highlight" id="hero-badge-tag">Cargando rutina...</span>
+                            </div>
+                            <div class="plan-hero-body">
+                                <h2 class="plan-hero-title">Sincronizando plan...</h2>
+                                <p class="plan-hero-desc">Buscando tus datos en el servidor de TrAIner...</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="plan-hero-body">
-                        <h2 class="plan-hero-title">Sincronizando plan...</h2>
-                        <p class="plan-hero-desc">Buscando tus datos en el servidor de TrAIner...</p>
+
+                    <!-- 2. SELECTOR DE DÍAS -->
+                    <div class="days-nav-wrapper" id="days-nav-wrapper" style="display: none;">
+                        <div class="days-nav-title-row">
+                            <span class="section-label" data-i18n-en="Training Days">Días de Entrenamiento</span>
+                            <span class="plan-badge-tag" id="days-count-badge">-- días</span>
+                        </div>
+                        <div class="days-scroll-container" id="days-scroll-container">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- 2. SELECTOR HORIZONTAL DE DÍAS -->
-            <div class="days-nav-wrapper" id="days-nav-wrapper" style="display: none;">
-                <div class="days-nav-title-row">
-                    <span class="section-label" data-i18n-en="Training Days">Días de Entrenamiento</span>
-                    <span class="plan-badge-tag" id="days-count-badge">-- días</span>
-                </div>
-                <div class="days-scroll-container" id="days-scroll-container">
-                    <!-- Inyectado dinámicamente -->
-                </div>
-            </div>
+                    <!-- ── PUBLICIDAD ADSTERRA (DARK GLASSMORPHIC) ── -->
+                    <section class="pt-ad-container" aria-label="Espacio publicitario">
+                        <div class="pt-ad-card">
+                            <div class="pt-ad-header">
+                                <span class="pt-ad-tag">
+                                    <span class="pt-ad-dot" aria-hidden="true"></span>
+                                    <span data-i18n-en="Sponsored">Publicidad</span>
+                                </span>
+                                <span class="pt-ad-provider">Patrocinado</span>
+                            </div>
+                            <div class="pt-ad-slot-wrapper">
+                                <script>
+                                    atOptions = {
+                                        'key' : '20fd356d9c7b90b05c268f07099b182f',
+                                        'format' : 'iframe',
+                                        'height' : 90,
+                                        'width' : 728,
+                                        'params' : {}
+                                    };
+                                </script>
+                                <script src="https://www.highrevenueformat.com/20fd356d9c7b90b05c268f07099b182f/invoke.js"></script>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
 
-            <!-- 3. CONTENEDOR DE LA JORNADA SELECCIONADA -->
-            <div class="day-focus-header" id="day-focus-header" style="display: none;">
-                <div class="day-focus-info">
-                    <h3 class="day-focus-title" id="day-focus-title">Día 1 · Lunes</h3>
-                    <p class="day-focus-sub" id="day-focus-sub">Enfoque: Pecho y Tríceps</p>
-                </div>
-            </div>
+                <!-- ÁREA PRINCIPAL EN DESKTOP: Jornada Seleccionada + Rejilla de Ejercicios -->
+                <section class="workout-desktop-main">
+                    <!-- 3 y 4. CONTENEDOR DE LA JORNADA SELECCIONADA Y BOTÓN REGISTRAR -->
+                    <div class="day-focus-desktop-banner" id="day-focus-desktop-banner" hidden>
+                        <div class="day-focus-header" id="day-focus-header" style="display: none;">
+                            <div class="day-focus-indicator-wrap desktop-only">
+                                <svg class="day-focus-indicator-svg" viewBox="0 0 58 58">
+                                    <circle class="day-focus-indicator-bg" cx="29" cy="29" r="25"></circle>
+                                    <circle class="day-focus-indicator-progress" cx="29" cy="29" r="25"></circle>
+                                </svg>
+                                <span class="day-focus-indicator-num" id="day-focus-num">1</span>
+                            </div>
+                            <div class="day-focus-info">
+                                <h3 class="day-focus-title" id="day-focus-title">Día 1 · Lunes</h3>
+                                <p class="day-focus-sub" id="day-focus-sub">Enfoque: Pecho y Tríceps</p>
+                            </div>
+                        </div>
 
-            <!-- 4. BOTÓN REGISTRAR DEBAJO DEL CONTENEDOR SELECCIONADO -->
-            <div class="day-action-container" id="day-action-container" style="display: none;">
-                <button type="button" class="btn-log-workout-main" id="btn-log-session-today">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                    <span data-i18n-en="Log Session">Registrar</span>
-                </button>
-            </div>
-
-            <!-- 5. LISTA DE EJERCICIOS (CÁPSULAS EXACTAS A LA IMAGEN) -->
-            <div class="exercises-list-wrapper" id="exercises-list-container">
-                <!-- Tarjetas en píldora inyectadas dinámicamente -->
-            </div>
-
-            <!-- ── PUBLICIDAD ADSTERRA (DARK GLASSMORPHIC) ── -->
-            <section class="pt-ad-container" aria-label="Espacio publicitario">
-                <div class="pt-ad-card">
-                    <div class="pt-ad-header">
-                        <span class="pt-ad-tag">
-                            <span class="pt-ad-dot" aria-hidden="true"></span>
-                            <span data-i18n-en="Sponsored">Publicidad</span>
-                        </span>
-                        <span class="pt-ad-provider">Patrocinado</span>
+                        <div class="day-action-container" id="day-action-container" style="display: none;">
+                            <button type="button" class="btn-log-workout-main" id="btn-log-session-today">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span class="mobile-only" data-i18n-en="Log Session">Registrar</span>
+                                <span class="desktop-only" data-i18n-en="Log Session">Registrar Entrenamiento</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="pt-ad-slot-wrapper">
-                        <script>
-                            atOptions = {
-                                'key' : '20fd356d9c7b90b05c268f07099b182f',
-                                'format' : 'iframe',
-                                'height' : 90,
-                                'width' : 728,
-                                'params' : {}
-                            };
-                        </script>
-                        <script src="https://www.highrevenueformat.com/20fd356d9c7b90b05c268f07099b182f/invoke.js"></script>
-                    </div>
-                </div>
-            </section>
 
+                    <div class="workout-desktop-main-header desktop-only" id="workout-desktop-main-header" hidden>
+                        <div>
+                            <h3 class="workout-section-title">Ejercicios Programados</h3>
+                            <p class="workout-section-sub">Técnica recomendada, series, repeticiones y tiempo de descanso</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. LISTA DE EJERCICIOS -->
+                    <div class="exercises-list-wrapper" id="exercises-list-container">
+                        <!-- Tarjetas en píldora inyectadas dinámicamente -->
+                    </div>
+                </section>
+            </div>
         </main>
+    </div>
     </div>
 
     <!-- ── MODAL 1: DETALLE DEL EJERCICIO (CON GIF Y GUÍAS TÉCNICAS) ── -->
@@ -2722,63 +3169,67 @@
                 </div>
             </div>
 
-            <div class="ios-drum-headings">
-                <h2 class="ios-drum-title" id="modal-ex-title">Press de Banca</h2>
-                <p class="ios-drum-subtitle" id="modal-ex-subtitle">Pecho · Fuerza y Densidad</p>
-            </div>
-
-            <!-- Contenedor del GIF Animado -->
-            <div class="modal-gif-wrapper" id="modal-gif-wrapper">
-                <img id="modal-ex-gif-img" src="" alt="Demostración de ejercicio" class="modal-ex-gif">
-            </div>
-
-            <div class="exercise-detail-body">
-                <div class="ex-metrics-3grid">
-                    <div class="ex-metric-box">
-                        <span class="ex-metric-number" id="modal-ex-sets">4</span>
-                        <span class="ex-metric-label" data-i18n-en="Sets">Series</span>
+            <div class="exercise-modal-desktop-grid">
+                <div class="exercise-modal-left-col">
+                    <div class="ios-drum-headings">
+                        <h2 class="ios-drum-title" id="modal-ex-title">Press de Banca</h2>
+                        <p class="ios-drum-subtitle" id="modal-ex-subtitle">Pecho · Fuerza y Densidad</p>
                     </div>
-                    <div class="ex-metric-box">
-                        <span class="ex-metric-number" id="modal-ex-reps">8-10</span>
-                        <span class="ex-metric-label" data-i18n-en="Reps">Reps</span>
+
+                    <!-- Contenedor del GIF Animado -->
+                    <div class="modal-gif-wrapper" id="modal-gif-wrapper">
+                        <img id="modal-ex-gif-img" src="" alt="Demostración de ejercicio" class="modal-ex-gif">
                     </div>
-                    <div class="ex-metric-box">
-                        <span class="ex-metric-number" id="modal-ex-rest">90s</span>
-                        <span class="ex-metric-label" data-i18n-en="Rest">Descanso</span>
+
+                    <div class="ex-metrics-3grid">
+                        <div class="ex-metric-box">
+                            <span class="ex-metric-number" id="modal-ex-sets">4</span>
+                            <span class="ex-metric-label" data-i18n-en="Sets">Series</span>
+                        </div>
+                        <div class="ex-metric-box">
+                            <span class="ex-metric-number" id="modal-ex-reps">8-10</span>
+                            <span class="ex-metric-label" data-i18n-en="Reps">Reps</span>
+                        </div>
+                        <div class="ex-metric-box">
+                            <span class="ex-metric-number" id="modal-ex-rest">90s</span>
+                            <span class="ex-metric-label" data-i18n-en="Rest">Descanso</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="ex-guide-box">
-                    <span class="ex-guide-heading">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                        <span data-i18n-en="Technique">Técnica y Postura</span>
-                    </span>
-                    <p class="ex-guide-text" id="modal-ex-tecnica">Mantener postura neutra, rango completo y control en la fase excéntrica.</p>
-                </div>
+                <div class="exercise-detail-body exercise-modal-right-col">
+                    <div class="ex-guide-box">
+                        <span class="ex-guide-heading">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span data-i18n-en="Technique">Técnica y Postura</span>
+                        </span>
+                        <p class="ex-guide-text" id="modal-ex-tecnica">Mantener postura neutra, rango completo y control en la fase excéntrica.</p>
+                    </div>
 
-                <div class="ex-guide-box">
-                    <span class="ex-guide-heading">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
-                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                            <polyline points="16 7 22 7 22 13"></polyline>
-                        </svg>
-                        <span data-i18n-en="Progression">Sobrecarga Progresiva</span>
-                    </span>
-                    <p class="ex-guide-text" id="modal-ex-sobrecarga">Aumentar 2-5% de carga o 1-2 reps cuando completes el rango objetivo.</p>
-                </div>
+                    <div class="ex-guide-box">
+                        <span class="ex-guide-heading">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                <polyline points="16 7 22 7 22 13"></polyline>
+                            </svg>
+                            <span data-i18n-en="Progression">Sobrecarga Progresiva</span>
+                        </span>
+                        <p class="ex-guide-text" id="modal-ex-sobrecarga">Aumentar 2-5% de carga o 1-2 reps cuando completes el rango objetivo.</p>
+                    </div>
 
-                <div class="ex-guide-box">
-                    <span class="ex-guide-heading">
-                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
-                            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
-                        </svg>
-                        <span data-i18n-en="Breathing">Respiración</span>
-                    </span>
-                    <p class="ex-guide-text" id="modal-ex-respiracion">Inhala en la fase excéntrica; exhala con fuerza en la fase concéntrica.</p>
+                    <div class="ex-guide-box">
+                        <span class="ex-guide-heading">
+                            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none">
+                                <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+                            </svg>
+                            <span data-i18n-en="Breathing">Respiración</span>
+                        </span>
+                        <p class="ex-guide-text" id="modal-ex-respiracion">Inhala en la fase excéntrica; exhala con fuerza en la fase concéntrica.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3598,20 +4049,18 @@
                 }
 
                 const username = localStorage.getItem("username_usuario") || currentUser?.email?.split("@")[0] || "Atleta";
-                const usernameEl = document.getElementById("header-username-text");
-                if (usernameEl) usernameEl.textContent = username;
+                document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach((el) => { el.textContent = username; });
 
                 const avatarUrl = localStorage.getItem("avatar_usuario") ||
                     currentUser?.user_metadata?.avatar_url ||
                     "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
 
-                const avatarEl = document.getElementById("header-user-avatar");
-                if (avatarEl) {
+                document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((avatarEl) => {
                     avatarEl.src = avatarUrl;
                     avatarEl.onerror = () => {
                         avatarEl.src = "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
                     };
-                }
+                });
 
                 // Cargar también Datos Fitness de Supabase si están disponibles
                 const userId = currentUser?.id || localStorage.getItem("id_usuario");
@@ -3897,12 +4346,16 @@
         function renderUI() {
             const heroContainer = document.getElementById("plan-hero-container");
             const daysNavWrapper = document.getElementById("days-nav-wrapper");
+            const dayFocusBanner = document.getElementById("day-focus-desktop-banner");
+            const mainHeader = document.getElementById("workout-desktop-main-header");
             const dayFocusHeader = document.getElementById("day-focus-header");
             const dayActionContainer = document.getElementById("day-action-container");
             const exercisesContainer = document.getElementById("exercises-list-container");
 
             if (!planParsedDias || planParsedDias.length === 0) {
                 daysNavWrapper.style.display = "none";
+                if (dayFocusBanner) dayFocusBanner.hidden = true;
+                if (mainHeader) mainHeader.hidden = true;
                 dayFocusHeader.style.display = "none";
                 if (dayActionContainer) dayActionContainer.style.display = "none";
                 exercisesContainer.innerHTML = "";
@@ -3944,6 +4397,8 @@
 
             // Estado con Plan Activo
             daysNavWrapper.style.display = "flex";
+            if (dayFocusBanner) dayFocusBanner.hidden = false;
+            if (mainHeader) mainHeader.hidden = false;
             dayFocusHeader.style.display = "flex";
             if (dayActionContainer) dayActionContainer.style.display = "block";
 
@@ -4062,10 +4517,12 @@
 
             const titleEl = document.getElementById("day-focus-title");
             const subEl = document.getElementById("day-focus-sub");
+            const numEl = document.getElementById("day-focus-num");
             const exercisesContainer = document.getElementById("exercises-list-container");
 
             titleEl.textContent = dayInfo.dia;
             subEl.textContent = `Enfoque: ${dayInfo.enfoque || 'Rutina del día'}`;
+            if (numEl) numEl.textContent = (selectedDayIndex + 1);
 
             // Grid de ejercicios con tarjetas cuadradas, GIF y textos en filas
             const ejercicios = dayInfo.ejercicios || [];
@@ -5600,9 +6057,9 @@
         // ── INICIALIZACIÓN GENERAL ──
         async function initApp() {
             const cachedName = localStorage.getItem("username_usuario");
-            if (cachedName) document.getElementById("header-username-text").textContent = cachedName;
+            if (cachedName) document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach((el) => { el.textContent = cachedName; });
             const cachedAvatar = localStorage.getItem("avatar_usuario");
-            if (cachedAvatar) document.getElementById("header-user-avatar").src = cachedAvatar;
+            if (cachedAvatar) document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((el) => { el.src = cachedAvatar; });
 
             // 1. Cargar DB de entrenamientos con GIFs
             await loadEntrenamientosDb();

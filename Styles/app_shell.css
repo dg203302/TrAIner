@@ -1,0 +1,249 @@
+/* Shell responsivo compartido de TrAIner (mobile-first).
+   - Por debajo de 1024px: diseño móvil original (.bottom-nav + .app-container angosto).
+   - Desde 1024px: sidebar fija a la izquierda (.desktop-sidebar) y área principal widescreen (.desktop-main-wrap).
+   Se enlaza después del <style> inline de cada pantalla para sobreescribir el marco en >= 1024px. */
+
+.desktop-sidebar {
+	display: none;
+}
+
+@media (max-width: 1023px) {
+	.desktop-only {
+		display: none !important;
+	}
+}
+
+/* En móvil el envoltorio desktop no altera el árbol de flex/alturas (clave en chatbot 100dvh). */
+.desktop-main-wrap {
+	display: contents;
+}
+
+@media (min-width: 1024px) {
+	body {
+		flex-direction: row;
+		align-items: stretch;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* ── SIDEBAR DESKTOP FIJA ── */
+	.desktop-sidebar {
+		width: 260px;
+		min-width: 260px;
+		height: 100vh;
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		z-index: 120;
+		background: rgba(14, 16, 21, 0.92);
+		backdrop-filter: blur(28px);
+		-webkit-backdrop-filter: blur(28px);
+		border-right: 1px solid rgba(255, 255, 255, 0.07);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 24px 18px;
+		box-sizing: border-box;
+	}
+
+	.desktop-sidebar-brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-bottom: 20px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	.desktop-sidebar-logo {
+		width: 38px;
+		height: 38px;
+		border-radius: 12px;
+		object-fit: contain;
+		box-shadow: 0 4px 16px rgba(157, 243, 255, 0.16);
+	}
+
+	.desktop-sidebar-title {
+		font-size: 19px;
+		font-weight: 800;
+		letter-spacing: -0.4px;
+		color: #ffffff;
+		line-height: 1.1;
+	}
+
+	.desktop-sidebar-sub {
+		font-size: 11px;
+		color: var(--text-secondary);
+		font-weight: 500;
+	}
+
+	.desktop-sidebar-tag {
+		font-size: 9.5px;
+		font-weight: 800;
+		letter-spacing: 0.5px;
+		padding: 2px 7px;
+		border-radius: 6px;
+		background: rgba(157, 243, 255, 0.12);
+		color: #9df3ff;
+		margin-left: auto;
+	}
+
+	.desktop-nav-menu {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin-top: 20px;
+		flex: 1;
+	}
+
+	.desktop-nav-link {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 12px 14px;
+		border-radius: 14px;
+		color: var(--text-secondary);
+		text-decoration: none;
+		font-size: 13.5px;
+		font-weight: 600;
+		transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+		border: 1px solid transparent;
+	}
+
+	.desktop-nav-link svg {
+		width: 20px;
+		height: 20px;
+		stroke-width: 2;
+		stroke: currentColor;
+		fill: none;
+		flex-shrink: 0;
+		transition: transform 0.2s ease;
+	}
+
+	.desktop-nav-link:hover {
+		background: rgba(255, 255, 255, 0.05);
+		color: #ffffff;
+		transform: translateX(3px);
+	}
+
+	.desktop-nav-link.is-active {
+		background: rgba(255, 255, 255, 0.09);
+		color: #ffffff;
+		border-color: rgba(255, 255, 255, 0.1);
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+	}
+
+	.desktop-sidebar-footer {
+		padding-top: 16px;
+		border-top: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	.desktop-user-profile {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 10px;
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.03);
+		border: 1px solid rgba(255, 255, 255, 0.05);
+		text-decoration: none;
+		color: inherit;
+		transition: all 0.2s ease;
+	}
+
+	.desktop-user-profile:hover {
+		background: rgba(255, 255, 255, 0.07);
+		border-color: rgba(255, 255, 255, 0.1);
+	}
+
+	.desktop-user-profile.is-active {
+		background: rgba(255, 255, 255, 0.09);
+		border-color: rgba(255, 255, 255, 0.1);
+	}
+
+	.desktop-user-profile.is-active:hover {
+		background: rgba(255, 255, 255, 0.12);
+		border-color: rgba(255, 255, 255, 0.18);
+	}
+
+	.desktop-user-avatar-wrap {
+		position: relative;
+		flex-shrink: 0;
+	}
+
+	.desktop-user-avatar {
+		width: 38px;
+		height: 38px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 1.5px solid rgba(255, 255, 255, 0.12);
+		display: block;
+	}
+
+	.desktop-user-dot {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #2ed573;
+		border: 2px solid #0c0d10;
+	}
+
+	.desktop-user-info {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.desktop-user-name {
+		font-size: 13px;
+		font-weight: 700;
+		color: #ffffff;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.desktop-user-sub {
+		font-size: 11px;
+		color: var(--text-secondary);
+	}
+
+	.desktop-user-profile.is-active .desktop-user-sub {
+		color: var(--accent, #9df3ff);
+		font-weight: 600;
+	}
+
+	/* ── ÁREA PRINCIPAL DESKTOP (WIDESCREEN) ── */
+	.desktop-main-wrap {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin-left: 260px;
+		width: calc(100% - 260px);
+		min-height: 100vh;
+		box-sizing: border-box;
+	}
+
+	.app-container {
+		width: 100%;
+		max-width: var(--desktop-container-max, 1360px);
+		padding: var(--desktop-container-padding, 24px 36px 60px 36px);
+		gap: var(--desktop-container-gap, 22px);
+	}
+
+	.app-header {
+		margin: var(--desktop-header-margin, -24px -36px 0 -36px);
+		padding: var(--desktop-header-padding, 18px 36px);
+		background: rgba(12, 13, 16, 0.85);
+	}
+
+	/* ── ALTERNANCIA MÓVIL <-> ESCRITORIO ── */
+	.bottom-nav,
+	.mobile-only,
+	#btn-header-settings {
+		display: none !important;
+	}
+}

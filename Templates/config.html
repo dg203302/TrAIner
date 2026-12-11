@@ -18,7 +18,6 @@
     <script src="/Scripts/ui_scroll_chrome.js?v=2"></script>
     <script src="/Scripts/ui_idioma.js"></script>
     <script src="/Scripts/ui_novedades.js?v=2"></script>
-    <script src="/Scripts/spa_router.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="/Scripts/ui_bottom_sheet.js?v=7"></script>
 
@@ -1298,7 +1297,49 @@
                 border-top-right-radius: 26px;
             }
         }
+
+        /* ── RESPONSIVE DESKTOP (>= 1024px) ── */
+        @media (min-width: 1024px) {
+            :root {
+                --desktop-container-max: 1080px;
+                --desktop-container-gap: 24px;
+            }
+
+            .metrics-grid-2x2 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .card-danger-zone {
+                padding: 18px 22px;
+            }
+
+            .card-danger-zone.card-account-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .ios-drum-modal-backdrop {
+                background: rgba(0, 0, 0, 0.76);
+                align-items: center;
+                padding: 24px;
+            }
+
+            .ios-drum-sheet {
+                max-width: 540px;
+                border-radius: 28px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 24px 26px;
+                box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+                transform: scale(0.96);
+            }
+
+            .ios-drum-modal-backdrop.is-open .ios-drum-sheet {
+                transform: scale(1);
+            }
+        }
     </style>
+    <link rel="stylesheet" href="/Styles/app_shell.css?v=1">
 </head>
 
 <body>
@@ -1320,6 +1361,87 @@
         </div>
     </div>
 
+    <!-- ── SIDEBAR DESKTOP FIJA (>= 1024px) ── -->
+    <aside class="desktop-sidebar">
+        <div>
+            <div class="desktop-sidebar-brand">
+                <img src="/Icons/2.png" alt="TrAIner Logo" class="desktop-sidebar-logo">
+                <div>
+                    <div class="desktop-sidebar-title">TrAIner</div>
+                    <div class="desktop-sidebar-sub">Fitness & Nutrition AI</div>
+                </div>
+                <span class="desktop-sidebar-tag">PRO</span>
+            </div>
+
+            <nav class="desktop-nav-menu">
+                <a href="/Templates/dashboard.html" class="desktop-nav-link" aria-label="Inicio" data-i18n-en-aria-label="Home">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                    </svg>
+                    <span data-i18n-en="Home">Inicio</span>
+                </a>
+
+                <a href="/Templates/calendario_renov.html" class="desktop-nav-link" aria-label="Calendario" data-i18n-en-aria-label="Calendar">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="/Templates/plan_entreno.html" class="desktop-nav-link" aria-label="Plan de Entreno" data-i18n-en-aria-label="Workout Plan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6.5 6.5 11 11"></path>
+                        <path d="m21 21-1-1"></path>
+                        <path d="m3 3 1 1"></path>
+                        <path d="m18 22 4-4"></path>
+                        <path d="m2 6 4-4"></path>
+                        <path d="m3 10 7-7"></path>
+                        <path d="m14 21 7-7"></path>
+                    </svg>
+                    <span>Plan de Entreno</span>
+                </a>
+
+                <a href="/Templates/plan_alimentacion.html" class="desktop-nav-link" aria-label="Alimentación" data-i18n-en-aria-label="Nutrition">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                        <path d="M7 2v20"></path>
+                        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                    </svg>
+                    <span>Alimentación</span>
+                </a>
+
+                <a href="/Templates/chatbot.html" class="desktop-nav-link" aria-label="Chat" data-i18n-en-aria-label="Chat">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span data-i18n-en="Chat">Chat</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="desktop-sidebar-footer">
+            <a href="/Templates/config.html" class="desktop-user-profile is-active" title="Ajustes y Perfil">
+                <div class="desktop-user-avatar-wrap">
+                    <img id="sidebar-user-avatar"
+                        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y"
+                        alt="Foto de perfil" class="desktop-user-avatar">
+                    <span class="desktop-user-dot"></span>
+                </div>
+                <div class="desktop-user-info">
+                    <span class="desktop-user-name" id="sidebar-username-text">Atleta</span>
+                    <span class="desktop-user-sub">Perfil Activo</span>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="desktop-main-wrap">
     <div class="app-container">
         <!-- HEADER FLOTANTE -->
         <header class="app-header">
@@ -1517,7 +1639,7 @@
             <!-- 4. ZONA DE SEGURIDAD Y CUENTA -->
             <section class="section-container">
                 <span class="section-header-title" data-i18n-en="Account & Session">Cuenta y Sesión</span>
-                <div class="card-danger-zone">
+                <div class="card-danger-zone card-account-actions">
                     <!-- Botón de Cerrar Sesión -->
                     <button type="button" class="btn-action-full btn-logout" id="btn-logout" aria-label="Desloguear">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -1550,6 +1672,7 @@
                 <a href="https://diegogarcia-dev.com.ar" target="_blank" rel="noopener noreferrer">Diego García</a>
             </div>
         </main>
+    </div>
     </div>
 
     <!-- ── BARRA INFERIOR DE NAVEGACIÓN (DOCK FLOTANTE) ── -->
@@ -1847,7 +1970,7 @@
 
                 // Renderizar identidad
                 const username = localStorage.getItem("username_usuario") || currentUser?.email?.split("@")[0] || "Atleta";
-                document.getElementById("header-username-text").textContent = username;
+                document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach(el => el.textContent = username);
                 document.getElementById("profile-hero-name").textContent = username;
 
                 const email = currentUser?.email || localStorage.getItem("email_usuario") || "usuario@trainer.ai";
@@ -1858,7 +1981,7 @@
                     currentUser?.user_metadata?.picture ||
                     "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
 
-                document.querySelectorAll("#header-user-avatar, #profile-hero-avatar").forEach((img) => {
+                document.querySelectorAll("#header-user-avatar, #profile-hero-avatar, #sidebar-user-avatar").forEach((img) => {
                     img.src = avatarUrl;
                     img.onerror = () => {
                         img.src = "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
@@ -2386,12 +2509,12 @@
             // Caché inicial
             const cachedName = localStorage.getItem("username_usuario");
             if (cachedName) {
-                document.getElementById("header-username-text").textContent = cachedName;
+                document.querySelectorAll("#header-username-text, #sidebar-username-text").forEach(el => el.textContent = cachedName);
                 document.getElementById("profile-hero-name").textContent = cachedName;
             }
             const cachedAvatar = localStorage.getItem("avatar_usuario");
             if (cachedAvatar) {
-                document.querySelectorAll("#header-user-avatar, #profile-hero-avatar").forEach(el => el.src = cachedAvatar);
+                document.querySelectorAll("#header-user-avatar, #profile-hero-avatar, #sidebar-user-avatar").forEach(el => el.src = cachedAvatar);
             }
 
             renderMetricDisplays();

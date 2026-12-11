@@ -7,11 +7,10 @@ const ROOT = path.join(__dirname, "..");
 
 const FILES = [
 	"index.html", "indice_renovado.html", "privacy.html",
-	...["calendario_renov", "chatbot", "config", "dashboard", "plan_alimentacion", "plan_entreno"].flatMap((n) => [`Templates/${n}.html`, `Templates_Pantalla_Ancha/${n}_desktop.html`]),
+	...["calendario_renov", "chatbot", "config", "dashboard", "plan_alimentacion", "plan_entreno"].map((n) => `Templates/${n}.html`),
 	"Templates/creacionCuen/datosUnuevo.html", "Templates/creacionCuen/loginGoogle.html",
-	"Templates_Pantalla_Ancha/creacionCuen_desktop/datosUnuevo_desktop.html", "Templates_Pantalla_Ancha/creacionCuen_desktop/loginGoogle_desktop.html",
 	"Scripts/script_calendario.js", "Scripts/Alimentacion.js", "Scripts/sele_pesos.js", "Scripts/verifi_usu_n.js",
-	"Scripts/logout.js", "Scripts/login_google.js", "Scripts/ui_bottom_sheet.js", "Scripts/backToTop.js", "Scripts/spa_router.js",
+	"Scripts/logout.js", "Scripts/login_google.js", "Scripts/ui_bottom_sheet.js", "Scripts/backToTop.js",
 ];
 
 const STOP = new Set("de la el en y a los las del que con para por un una tu tus su sus al se es no lo como más mas o si ya hay tiene tienes puedes elige agrega selecciona ingresa completa guardar cancelar plan día dia días ejercicio ejercicios entreno entrenamiento alimentación comida peso altura edad perfil cuenta sesión cerrar volver aceptar nuevo nueva".split(" "));

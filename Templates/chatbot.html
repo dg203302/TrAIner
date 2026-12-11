@@ -18,7 +18,6 @@
     <script src="/Scripts/ui_scroll_chrome.js?v=2"></script>
     <script src="/Scripts/ui_idioma.js"></script>
     <script src="/Scripts/ui_novedades.js?v=2"></script>
-    <script src="/Scripts/spa_router.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="/Scripts/ui_bottom_sheet.js?v=7"></script>
 
@@ -140,6 +139,7 @@
         }
 
         .header-btn {
+            position: relative;
             width: 44px;
             height: 44px;
             border-radius: 50%;
@@ -714,12 +714,87 @@
                 padding: 14px 0 calc(64px + 28px + 64px + env(safe-area-inset-bottom, 12px)) 0;
             }
         }
+
+        /* ── RESPONSIVE DESKTOP (>= 1024px) ── */
+        @media (min-width: 1024px) {
+            :root {
+                --desktop-container-max: 960px;
+                --desktop-container-padding: 0 36px 0 36px;
+                --desktop-container-gap: 0px;
+                --desktop-header-margin: 0 -36px 0 -36px;
+                --desktop-header-padding: 16px 36px;
+            }
+
+            .pt-ad-container {
+                margin: 16px 0 4px 0;
+            }
+
+            .desktop-main-wrap {
+                height: 100vh;
+                height: 100dvh;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .app-container {
+                height: 100%;
+                flex: 1;
+                overflow: hidden;
+            }
+
+            .app-header {
+                flex-shrink: 0;
+            }
+
+            .chat-input-wrapper {
+                bottom: 24px;
+                left: calc(260px + (100% - 260px) / 2);
+                width: calc(100% - 320px);
+                max-width: 860px;
+            }
+
+            .chat-input-inner {
+                gap: 12px;
+                padding: 8px 12px 8px 22px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+            }
+
+            .chat-input-inner:focus-within {
+                border-color: rgba(157, 243, 255, 0.35);
+                box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8), 0 0 20px rgba(157, 243, 255, 0.08);
+            }
+
+            .chat-input-inner textarea {
+                font-size: 15px;
+                max-height: 120px;
+                min-height: 26px;
+                line-height: 1.45;
+            }
+
+            .chat-input-inner button {
+                width: 42px;
+                height: 42px;
+            }
+
+            .chat-input-inner button:active {
+                transform: scale(0.92);
+            }
+
+            .chat-input-inner button svg {
+                width: 19px;
+                height: 19px;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="/Styles/app_shell.css?v=1">
     <link rel="stylesheet" href="/Styles/anuncio_fijo.css?v=2">
     <style>
-        /* Chat: la franja del anuncio va por encima del campo de escritura (que ya está sobre la barra inferior). */
-        :root { --pt-ad-bottom: calc(64px + 32px + 56px + 10px + env(safe-area-inset-bottom, 12px)); }
-        body.has-fixed-ad .chat-messages { padding-bottom: calc(64px + 28px + 64px + env(safe-area-inset-bottom, 12px) + var(--pt-ad-h) + 8px); }
+        /* Chat (solo móvil): la franja del anuncio va por encima del campo de escritura (que ya está sobre la barra inferior). */
+        @media (max-width: 1023px) {
+            :root { --pt-ad-bottom: calc(64px + 32px + 56px + 10px + env(safe-area-inset-bottom, 12px)); }
+            body.has-fixed-ad .chat-messages { padding-bottom: calc(64px + 28px + 64px + env(safe-area-inset-bottom, 12px) + var(--pt-ad-h) + 8px); }
+        }
         @media (max-width: 380px) {
             :root { --pt-ad-bottom: calc(64px + 24px + 56px + 10px + env(safe-area-inset-bottom, 12px)); }
         }
@@ -746,6 +821,87 @@
         </div>
     </div>
 
+    <!-- ── SIDEBAR DESKTOP FIJA (>= 1024px) ── -->
+    <aside class="desktop-sidebar">
+        <div>
+            <div class="desktop-sidebar-brand">
+                <img src="/Icons/2.png" alt="TrAIner Logo" class="desktop-sidebar-logo">
+                <div>
+                    <div class="desktop-sidebar-title">TrAIner</div>
+                    <div class="desktop-sidebar-sub">Fitness & Nutrition AI</div>
+                </div>
+                <span class="desktop-sidebar-tag">PRO</span>
+            </div>
+
+            <nav class="desktop-nav-menu">
+                <a href="/Templates/dashboard.html" class="desktop-nav-link" aria-label="Inicio" data-i18n-en-aria-label="Home">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                    </svg>
+                    <span data-i18n-en="Home">Inicio</span>
+                </a>
+
+                <a href="/Templates/calendario_renov.html" class="desktop-nav-link" aria-label="Calendario" data-i18n-en-aria-label="Calendar">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="/Templates/plan_entreno.html" class="desktop-nav-link" aria-label="Plan de Entreno" data-i18n-en-aria-label="Workout Plan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6.5 6.5 11 11"></path>
+                        <path d="m21 21-1-1"></path>
+                        <path d="m3 3 1 1"></path>
+                        <path d="m18 22 4-4"></path>
+                        <path d="m2 6 4-4"></path>
+                        <path d="m3 10 7-7"></path>
+                        <path d="m14 21 7-7"></path>
+                    </svg>
+                    <span>Plan de Entreno</span>
+                </a>
+
+                <a href="/Templates/plan_alimentacion.html" class="desktop-nav-link" aria-label="Alimentación" data-i18n-en-aria-label="Nutrition">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                        <path d="M7 2v20"></path>
+                        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                    </svg>
+                    <span>Alimentación</span>
+                </a>
+
+                <a href="/Templates/chatbot.html" class="desktop-nav-link is-active" aria-label="Chat" data-i18n-en-aria-label="Chat">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span data-i18n-en="Chat">Chat</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="desktop-sidebar-footer">
+            <a href="/Templates/config.html" class="desktop-user-profile" title="Ajustes y Perfil">
+                <div class="desktop-user-avatar-wrap">
+                    <img id="sidebar-user-avatar"
+                        src="https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y"
+                        alt="Foto de perfil" class="desktop-user-avatar">
+                    <span class="desktop-user-dot"></span>
+                </div>
+                <div class="desktop-user-info">
+                    <span class="desktop-user-name" id="sidebar-username-text">Atleta</span>
+                    <span class="desktop-user-sub">Chat en Línea</span>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <div class="desktop-main-wrap">
     <div class="app-container">
         <!-- HEADER FLOTANTE IDÉNTICO -->
         <header class="app-header">
@@ -812,6 +968,7 @@
                 <!-- Se poblará dinámicamente con historial o mensaje de bienvenida -->
             </div>
         </main>
+    </div>
     </div>
 
     <!-- ── BARRA DE ENTRADA FLOTANTE ── -->
@@ -921,18 +1078,20 @@
                     }
                 }
 
-                // Renderizar perfil en cabecera
+                // Renderizar perfil en cabecera y sidebar
+                const username = localStorage.getItem("username_usuario") || currentUser?.user_metadata?.full_name || currentUser?.email?.split("@")[0] || "Atleta";
+                document.querySelectorAll("#sidebar-username-text").forEach((el) => { el.textContent = username; });
+
                 const avatarUrl = localStorage.getItem("avatar_usuario") ||
                     currentUser?.user_metadata?.avatar_url ||
                     currentUser?.user_metadata?.picture ||
                     "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
-                const avatarImg = document.getElementById("header-user-avatar");
-                if (avatarImg) {
+                document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((avatarImg) => {
                     avatarImg.src = avatarUrl;
                     avatarImg.onerror = () => {
                         avatarImg.src = "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y";
                     };
-                }
+                });
 
                 // Asegurar que existan datos de fitness y planes en localStorage
                 if (currentUser?.id) {
@@ -1169,10 +1328,13 @@
 
         // Inicializar al cargar el DOM
         window.addEventListener("DOMContentLoaded", async () => {
+            const cachedName = localStorage.getItem("username_usuario");
+            if (cachedName) {
+                document.querySelectorAll("#sidebar-username-text").forEach((el) => { el.textContent = cachedName; });
+            }
             const cachedAvatar = localStorage.getItem("avatar_usuario");
             if (cachedAvatar) {
-                const avatarEl = document.getElementById("header-user-avatar");
-                if (avatarEl) avatarEl.src = cachedAvatar;
+                document.querySelectorAll("#header-user-avatar, #sidebar-user-avatar").forEach((el) => { el.src = cachedAvatar; });
             }
 
             await fetchUserData();

@@ -22,8 +22,8 @@
 		const titleWrap = header?.querySelector(".header-title-wrap");
 		const title = header?.querySelector(".header-title");
 		const actions = header?.querySelector(".header-actions");
-
-		document.body.classList.add("has-fixed-ad");
+		const mobileMq = window.matchMedia ? window.matchMedia("(max-width: 1023px)") : null;
+		const isMobile = () => (mobileMq ? mobileMq.matches : window.innerWidth < 1024);
 
 		const placeInHeader = () => {
 			if (!header || !title || !actions) return false;
@@ -51,6 +51,18 @@
 		};
 
 		const update = () => {
+			if (!isMobile()) {
+				document.body.classList.remove("has-fixed-ad");
+				root.classList.remove("pt-ad-in-header");
+				root.style.removeProperty("--pt-ad-h");
+				root.style.removeProperty("--pt-adh-left");
+				root.style.removeProperty("--pt-adh-w");
+				root.style.removeProperty("--pt-adh-top");
+				box.style.removeProperty("--pt-ad-scale");
+				box.style.removeProperty("--pt-ad-slot-h");
+				return;
+			}
+			document.body.classList.add("has-fixed-ad");
 			const inHeader = placeInHeader();
 			root.classList.toggle("pt-ad-in-header", inHeader);
 			const w = wrap.clientWidth || box.clientWidth - 20 || 340;
@@ -66,6 +78,10 @@
 		const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
 
 		update();
+		if (mobileMq) {
+			if (mobileMq.addEventListener) mobileMq.addEventListener("change", schedule);
+			else if (mobileMq.addListener) mobileMq.addListener(schedule);
+		}
 		if (typeof ResizeObserver === "function") {
 			const ro = new ResizeObserver(schedule);
 			ro.observe(wrap);

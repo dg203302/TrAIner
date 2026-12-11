@@ -61,3 +61,88 @@
   function = "chatbot_comunicacion"
   path = "/IA_chatbot"
   method = "POST"
+
+# Redirecciones permanentes desde las antiguas plantillas desktop y rutas legacy hacia las plantillas responsivas unificadas
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/dashboard_desktop.html"
+  to = "/Templates/dashboard.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/calendario_renov_desktop.html"
+  to = "/Templates/calendario_renov.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/plan_entreno_desktop.html"
+  to = "/Templates/plan_entreno.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/plan_alimentacion_desktop.html"
+  to = "/Templates/plan_alimentacion.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/chatbot_desktop.html"
+  to = "/Templates/chatbot.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/config_desktop.html"
+  to = "/Templates/config.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/creacionCuen_desktop/loginGoogle_desktop.html"
+  to = "/Templates/creacionCuen/loginGoogle.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/creacionCuen_desktop/datosUnuevo_desktop.html"
+  to = "/Templates/creacionCuen/datosUnuevo.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/templates_nuevas/*"
+  to = "/Templates/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/Inicio/Dashboard.html"
+  to = "/Templates/dashboard.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/Inicio/calendario.html"
+  to = "/Templates/calendario_renov.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/Inicio/inicio_indice.html"
+  to = "/indice_renovado.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/Creacion_cuenta/login_google.html"
+  to = "/Templates/creacionCuen/loginGoogle.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/Creacion_cuenta/Edad.html"
+  to = "/Templates/creacionCuen/datosUnuevo.html"
+  status = 301
+  force = true
