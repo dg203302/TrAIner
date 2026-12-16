@@ -14,7 +14,7 @@
 	const KEY = "pt_estilo"; // "glass" | (vacío = clásico)
 	const BG_KEY = "pt_glass_fondo"; // "0" = fondo quieto
 	const VENDOR = "/Scripts/vendor/webglassfx-0.5.0/";
-	const CSS_VER = "2";
+	const CSS_VER = "3";
 
 	const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 	const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };

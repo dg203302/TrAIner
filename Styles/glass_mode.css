@@ -273,6 +273,38 @@ html.pt-glass :is(.modal-sheet-panel, .ios-drum-sheet) {
 	padding-bottom: 22px !important;
 }
 
+/* Hojas de dos columnas en escritorio: conservan el ancho propio de su pantalla. Con 500px las grillas
+   (GIF + guías, objetivo + frecuencia, etc.) dejan columnas de unos 60px y el texto se parte letra por letra. */
+@media (min-width: 1024px) {
+	/* Plan de alimentación (generar con IA, resumen, detalle de comida). */
+	html.pt-glass .custom-sheet-backdrop .custom-sheet-card {
+		width: min(880px, 100%) !important;
+		max-width: 880px !important;
+	}
+
+	/* Calendario: detalle del día. */
+	html.pt-glass #modal-day-detail-panel {
+		width: min(780px, 100%) !important;
+		max-width: 780px !important;
+	}
+
+	/* Plan de entrenamiento. */
+	html.pt-glass #modal-exercise-sheet {
+		width: min(900px, 100%) !important;
+		max-width: 900px !important;
+	}
+
+	html.pt-glass #modal-log-workout-sheet {
+		width: min(760px, 100%) !important;
+		max-width: 760px !important;
+	}
+
+	html.pt-glass :is(#modal-ai-generator-sheet, #modal-manual-edit-sheet) {
+		width: min(860px, 100%) !important;
+		max-width: 860px !important;
+	}
+}
+
 /* Los modales de confirmación conservan su ancho. */
 html.pt-glass .glass-modal-card {
 	max-width: 400px !important;
