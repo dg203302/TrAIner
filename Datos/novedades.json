@@ -87,8 +87,8 @@
             "en": "Translucent glass panels, a liquid navigation bar and windows that grow out of what you tap. Turn it on in Profile › Appearance. Plus, the header is more compact and the bottom bar is a circle that opens when you tap it."
         },
         "intro": {
-            "es": "TrAIner tiene un nuevo estilo opcional: todo se ve como vidrio sobre un fondo de burbujas celestes. El estilo clásico sigue disponible.",
-            "en": "TrAIner has a new optional style: everything looks like glass over a background of light-blue bubbles. The classic style is still available."
+            "es": "TrAIner tiene un nuevo estilo opcional: tarjetas, menús y botones se ven como vidrio translúcido. El estilo clásico sigue disponible.",
+            "en": "TrAIner has a new optional style: cards, menus and buttons look like translucent glass. The classic style is still available."
         },
         "secciones": [
             {
@@ -148,10 +148,6 @@
                     {
                         "es": "Tocá el botón de abajo, o andá a Perfil › Apariencia y elegí «Glass».",
                         "en": "Tap the button below, or go to Profile › Appearance and choose “Glass”."
-                    },
-                    {
-                        "es": "Si querés ahorrar batería, podés dejar el fondo quieto con la opción «Fondo animado».",
-                        "en": "To save battery, you can keep the background still with the “Animated background” option."
                     },
                     {
                         "es": "Para volver al diseño de siempre, elegí «Clásico» en el mismo lugar.",

@@ -24,6 +24,13 @@
 *::before,
 *::after {
 	box-sizing: border-box;
+	/* Sin el recuadro azul que pintan los navegadores móviles al tocar (las plantillas lo sacaban en todo el sitio). */
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* El contorno de foco queda solo para quien navega con teclado; al tocar o hacer clic no se dibuja. */
+:focus:not(:focus-visible) {
+	outline: none;
 }
 
 html,
