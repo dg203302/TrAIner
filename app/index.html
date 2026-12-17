@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+		<meta name="theme-color" content="#000000" />
+		<title>TrAIner</title>
+		<link rel="icon" type="image/png" href="/Icons/2.png" />
+		<link rel="apple-touch-icon" href="/Icons/apple-icon-180.png" />
+		<link rel="manifest" href="/manifest.json" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+		<!-- Idioma para los scripts heredados (ui_glass.js lee window.UIIdioma) -->
+		<script>
+			window.UIIdioma = { getIdioma: function () { try { var v = localStorage.getItem("ui_idioma"); return v === "en" || v === "es" ? v : (navigator.language || "").toLowerCase().indexOf("es") === 0 ? "es" : "en"; } catch (e) { return "es"; } }, t: function (es, en) { return this.getIdioma() === "en" && en != null ? en : es; } };
+		</script>
+		<!-- Modo Glass: mismo script que la app actual (marca html.pt-glass antes de pintar y vidria lo que React monta) -->
+		<script src="/Scripts/ui_glass.js?v=2"></script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

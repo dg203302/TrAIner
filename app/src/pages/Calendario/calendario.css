@@ -1,0 +1,2006 @@
+/* Generado desde calendario_renov.html con tools/extract.mjs y luego ajustado a mano. */
+.pg-calendario {
+            --bg-black: #0c0d10;
+            --bg-card: #181a1f;
+            --bg-card-elevated: #20232a;
+            --bg-card-subtle: #14161a;
+            --text-primary: #ffffff;
+            --text-secondary: #8a909a;
+            --text-muted: #585d68;
+            --dot-active: #ffffff;
+            --dot-inactive: #282b33;
+            --accent: #9DF3FF;
+            --accent-glow: rgba(157, 243, 255, 0.18);
+            --accent2: #B6A8FF;
+            --accent3: #ff4757;
+            --accent-green: #2ed573;
+            --border-card: rgba(255, 255, 255, 0.06);
+            --border-active: rgba(157, 243, 255, 0.35);
+            --radius-card: 26px;
+            --radius-inner: 18px;
+            --radius-pill: 999px;
+            --nav-height: 78px;
+        }
+
+        :where(.pg-calendario *) {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        .pg-calendario {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .pg-calendario {
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        /* Contenedor responsivo centrado */
+        .pg-calendario .app-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 16px 18px calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px)) 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-sizing: border-box;
+        }
+
+        /* ── HEADER FLOTANTE / STICKY ── */
+        .pg-calendario .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: -16px -18px 0 -18px;
+            padding: calc(14px + env(safe-area-inset-top, 6px)) 18px 14px 18px;
+            background: rgba(12, 13, 16, 0.82);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .pg-calendario .header-title-wrap {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pg-calendario .header-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .pg-calendario .header-user-status {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .pg-calendario .header-user-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            box-shadow: 0 0 8px rgba(46, 213, 115, 0.6);
+        }
+
+        .pg-calendario .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pg-calendario .header-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pg-calendario .header-avatar-btn {
+            border: 1.8px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            padding: 0;
+            background: #181a20;
+        }
+
+        .pg-calendario .header-avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #1e222a;
+            transition: transform 0.2s ease;
+        }
+
+        .pg-calendario .header-avatar-btn:hover .header-avatar-img {
+            transform: scale(1.08);
+        }
+
+        .pg-calendario .header-btn:active {
+            transform: scale(0.92);
+            background: var(--bg-card-elevated);
+        }
+
+        /* ── CONTROL SEGMENTADO (TABS) ── */
+        .pg-calendario .segmented-control {
+            display: flex;
+            background: #121418;
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-pill);
+            padding: 4px;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .pg-calendario .segmented-tab-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-pill);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pg-calendario .segmented-tab-btn svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            transition: transform 0.2s ease;
+        }
+
+        .pg-calendario .segmented-tab-btn.is-active {
+            background: #20232b;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .pg-calendario .segmented-tab-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ── VISTAS DINÁMICAS ── */
+        .pg-calendario .tab-view {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            animation: calendario-fadeInTab 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pg-calendario .tab-view.is-hidden {
+            display: none !important;
+        }
+
+        @keyframes calendario-fadeInTab {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── CONTENEDOR PRINCIPAL DEL CALENDARIO ── */
+        .pg-calendario .cal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        .pg-calendario .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+        }
+
+        .pg-calendario .cal-month-title-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .pg-calendario .cal-month-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            text-transform: capitalize;
+        }
+
+        .pg-calendario .cal-month-year {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .pg-calendario .cal-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pg-calendario .cal-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1f2228;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .pg-calendario .cal-nav-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .pg-calendario .cal-nav-btn:hover {
+            background: #282c35;
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .pg-calendario .cal-nav-btn:active {
+            transform: scale(0.92);
+        }
+
+        .pg-calendario .cal-today-pill {
+            background: rgba(157, 243, 255, 0.12);
+            border: 1px solid rgba(157, 243, 255, 0.28);
+            color: var(--accent);
+            border-radius: var(--radius-pill);
+            padding: 5px 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pg-calendario .cal-today-pill:hover {
+            background: rgba(157, 243, 255, 0.2);
+        }
+
+        .pg-calendario .cal-today-pill:active {
+            transform: scale(0.94);
+        }
+
+        /* Cabecera de días de la semana */
+        .pg-calendario .cal-weekdays-row {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            padding: 0 2px;
+        }
+
+        .pg-calendario .cal-weekday-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding-bottom: 4px;
+        }
+
+        /* Cuadrícula de días */
+        .pg-calendario .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .pg-calendario .cal-day-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 15px;
+            background: #131519;
+            border: 1px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .pg-calendario .cal-day-cell.is-empty {
+            background: transparent;
+            border: none;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .pg-calendario .cal-day-num {
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1;
+        }
+
+        .pg-calendario .cal-day-cell:hover:not(.is-empty) {
+            background: #1b1e25;
+            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .pg-calendario .cal-day-cell:active:not(.is-empty) {
+            transform: scale(0.92);
+        }
+
+        /* Día de hoy */
+        .pg-calendario .cal-day-cell.is-today {
+            border-color: var(--accent);
+            background: rgba(157, 243, 255, 0.08);
+            box-shadow: 0 0 14px rgba(157, 243, 255, 0.14);
+        }
+
+        .pg-calendario .cal-day-cell.is-today .cal-day-num {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* Días con entrenamiento registrado */
+        .pg-calendario .cal-day-cell.has-workout {
+            background: #1b1e25;
+            border-color: rgba(157, 243, 255, 0.22);
+        }
+
+        .pg-calendario .cal-workout-dot-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 5px;
+            height: 6px;
+        }
+
+        .pg-calendario .cal-workout-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 6px rgba(157, 243, 255, 0.8);
+        }
+
+        .pg-calendario .cal-workout-dot.is-secondary {
+            background: var(--accent2);
+            box-shadow: 0 0 6px rgba(182, 168, 255, 0.8);
+        }
+
+        /* ── STRIP DE RESUMEN DEL MES RÁPIDO ── */
+        .pg-calendario .cal-month-quick-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .pg-calendario .cal-quick-stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-inner);
+            padding: 12px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            min-width: 0;
+        }
+
+        .pg-calendario .cal-quick-stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .pg-calendario .cal-quick-stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: #20232a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        .pg-calendario .cal-quick-stat-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .pg-calendario .cal-quick-stat-icon.is-cal {
+            color: #ff9f43;
+            background: rgba(255, 159, 67, 0.12);
+        }
+
+        .pg-calendario .cal-quick-stat-icon.is-streak {
+            color: #ff4757;
+            background: rgba(255, 71, 87, 0.12);
+        }
+
+        .pg-calendario .cal-quick-stat-icon.is-time {
+            color: var(--accent2);
+            background: rgba(182, 168, 255, 0.12);
+        }
+
+        .pg-calendario .cal-quick-stat-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .pg-calendario .cal-quick-stat-val {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+        }
+
+        .pg-calendario .cal-quick-stat-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 1px;
+            line-height: 1.25;
+            word-break: break-word;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ── VISTA DE ESTADÍSTICAS Y GRÁFICOS ── */
+        .pg-calendario .stats-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .pg-calendario .stats-kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pg-calendario .stats-kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pg-calendario .stats-kpi-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .pg-calendario .stats-kpi-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #20232b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .pg-calendario .stats-kpi-badge svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .pg-calendario .stats-kpi-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.6px;
+            line-height: 1.1;
+        }
+
+        .pg-calendario .stats-kpi-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Tarjeta de Gráfico */
+        .pg-calendario .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 18px 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
+
+        .pg-calendario .chart-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pg-calendario .chart-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .pg-calendario .chart-card-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(157, 243, 255, 0.1);
+            border: 1px solid rgba(157, 243, 255, 0.2);
+            padding: 3px 9px;
+            border-radius: var(--radius-pill);
+        }
+
+        .pg-calendario .chart-canvas-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 180px;
+        }
+
+        .pg-calendario .chart-canvas-wrap canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pg-calendario .chart-canvas-wrap--donut {
+            aspect-ratio: 1 / 1;
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de Métricas en Lista */
+        .pg-calendario .metrics-list-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pg-calendario .metrics-section-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+
+        .pg-calendario .metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pg-calendario .metric-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pg-calendario .metric-lbl {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .pg-calendario .metric-val {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #ffffff;
+            text-align: right;
+        }
+
+        .pg-calendario .metric-val.is-accent {
+            color: var(--accent);
+        }
+
+        .pg-calendario .metric-val.is-purple {
+            color: var(--accent2);
+        }
+
+        .pg-calendario .metric-val.is-green {
+            color: var(--accent-green);
+        }
+
+        /* ── MODAL BOTTOM-SHEET DETALLE DE DÍA ── */
+        .pg-calendario .modal-sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 2000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+        }
+
+        .pg-calendario .modal-sheet-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pg-calendario .modal-sheet-panel {
+            width: 100%;
+            max-width: 440px;
+            background: #0f1115;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: none;
+            border-radius: 32px 32px 0 0;
+            padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 20px)) 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+            transform: translateY(100%);
+            transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.2, 1);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .pg-calendario .modal-sheet-backdrop.is-open .modal-sheet-panel {
+            transform: translateY(0);
+        }
+
+        .pg-calendario .ios-drum-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            width: 100%;
+        }
+
+        .pg-calendario .ios-drum-btn-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .pg-calendario .ios-drum-btn-circle:hover {
+            background: rgba(255, 255, 255, 0.16);
+            transform: scale(1.04);
+        }
+
+        .pg-calendario .ios-drum-btn-circle:active {
+            transform: scale(0.94);
+        }
+
+        .pg-calendario .ios-drum-headings {
+            margin-top: 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .pg-calendario .ios-drum-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.4px;
+            margin: 0;
+            line-height: 1.2;
+            text-transform: capitalize;
+        }
+
+        .pg-calendario .ios-drum-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Tarjeta de Registro de Entreno en Modal */
+        .pg-calendario .day-workout-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(157, 243, 255, 0.18);
+            border-radius: var(--radius-inner);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .pg-calendario .day-workout-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pg-calendario .day-workout-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .pg-calendario .day-workout-status-badge {
+            background: rgba(46, 213, 115, 0.14);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            color: var(--accent-green);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pg-calendario .day-workout-grid-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .pg-calendario .day-workout-badge-cell {
+            background: #131519;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 2px;
+        }
+
+        .pg-calendario .day-workout-badge-lbl {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .pg-calendario .day-workout-badge-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .pg-calendario .day-workout-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            background: #131519;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-card);
+        }
+
+        .pg-calendario .day-workout-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+
+        .pg-calendario .btn-delete-workout {
+            background: rgba(255, 71, 87, 0.12);
+            border: 1px solid rgba(255, 71, 87, 0.28);
+            color: #ff4757;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pg-calendario .btn-delete-workout svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .pg-calendario .btn-delete-workout:hover {
+            background: rgba(255, 71, 87, 0.2);
+        }
+
+        .pg-calendario .btn-delete-workout:active {
+            transform: scale(0.95);
+        }
+
+        /* Estado Vacío de Día */
+        .pg-calendario .day-empty-state {
+            padding: 32px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-card);
+            border-radius: var(--radius-inner);
+        }
+
+        .pg-calendario .day-empty-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #1b1e25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .pg-calendario .day-empty-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .pg-calendario .day-empty-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pg-calendario .day-empty-sub {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            max-width: 260px;
+            line-height: 1.4;
+        }
+
+        /* ── BARRA DE NAVEGACIÓN INFERIOR FLOTANTE ── */
+        .pg-calendario .bottom-nav {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 12px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 36px);
+            max-width: 380px;
+            height: 64px;
+            padding: 0 8px;
+            background: rgba(22, 25, 31, 0.84);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            z-index: 1000;
+        }
+
+        .pg-calendario .bottom-nav-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0;
+        }
+
+        .pg-calendario .nav-item {
+            background: transparent;
+            border: none;
+            color: #535866;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .pg-calendario .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2.1;
+            stroke: currentColor;
+            fill: none;
+            transition: stroke 0.2s ease, transform 0.2s ease;
+        }
+
+        .pg-calendario .nav-item:hover {
+            color: #ffffff;
+        }
+
+        .pg-calendario .nav-item:hover svg {
+            stroke: #ffffff;
+        }
+
+        .pg-calendario .nav-item:active {
+            transform: scale(0.88);
+        }
+
+        .pg-calendario .nav-item.is-active {
+            color: #ffffff;
+        }
+
+        .pg-calendario .nav-item.is-active svg {
+            stroke: #ffffff;
+        }
+
+        .pg-calendario .page-content {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ── MODALES Y TOASTS DARK GLASSMORPHIC ── */
+        .pg-calendario .glass-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            background: rgba(6, 8, 12, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+        }
+
+        .pg-calendario .glass-modal-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .pg-calendario .glass-modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            background: rgba(14, 18, 27, 0.92);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            padding: 32px 28px 26px;
+            box-shadow: 0 24px 65px rgba(0, 0, 0, 0.8), 0 0 40px rgba(157, 243, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pg-calendario .glass-modal-backdrop.is-open .glass-modal-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .pg-calendario .glass-modal-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .pg-calendario .glass-modal-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: rgba(157, 243, 255, 0.08);
+            border: 1px solid rgba(157, 243, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 0 25px rgba(157, 243, 255, 0.15);
+            color: var(--accent, #9df3ff);
+        }
+
+        .pg-calendario .glass-modal-icon-wrap.is-danger {
+            background: rgba(255, 71, 87, 0.1);
+            border-color: rgba(255, 71, 87, 0.3);
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .pg-calendario .glass-modal-icon-wrap.is-warning {
+            background: rgba(255, 170, 0, 0.1);
+            border-color: rgba(255, 170, 0, 0.3);
+            box-shadow: 0 0 25px rgba(255, 170, 0, 0.2);
+            color: #ffaa00;
+        }
+
+        .pg-calendario .glass-modal-icon-wrap.is-success {
+            background: rgba(124, 255, 184, 0.1);
+            border-color: rgba(124, 255, 184, 0.3);
+            box-shadow: 0 0 25px rgba(124, 255, 184, 0.2);
+            color: #7cffb8;
+        }
+
+        .pg-calendario .glass-modal-icon-wrap svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .pg-calendario .glass-modal-title {
+            font-size: 21px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+            margin: 0 0 8px;
+        }
+
+        .pg-calendario .glass-modal-desc {
+            font-size: 14px;
+            color: #8a99ad;
+            line-height: 1.45;
+            margin: 0 0 26px;
+            max-width: 320px;
+        }
+
+        .pg-calendario .glass-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .pg-calendario .btn-modal-cancel {
+            flex: 1;
+            padding: 13px 18px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #8a99ad;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pg-calendario .btn-modal-cancel:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .pg-calendario .btn-modal-confirm {
+            flex: 1.2;
+            padding: 13px 20px;
+            border-radius: 999px;
+            background: #9df3ff;
+            border: none;
+            color: #06080c;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 18px rgba(157, 243, 255, 0.35);
+        }
+
+        .pg-calendario .btn-modal-confirm:hover {
+            background: #7ce9f7;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(157, 243, 255, 0.5);
+        }
+
+        .pg-calendario .btn-modal-confirm.is-danger {
+            background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(255, 71, 87, 0.35);
+        }
+
+        .pg-calendario .btn-modal-confirm.is-danger:hover {
+            box-shadow: 0 6px 24px rgba(255, 71, 87, 0.55);
+        }
+
+        .pg-calendario .glass-modal-card.is-locked {
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .pg-calendario .btn-modal-confirm:disabled,
+        .pg-calendario .btn-modal-confirm.is-loading {
+            opacity: 0.85;
+            cursor: not-allowed;
+            pointer-events: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pg-calendario .btn-modal-cancel:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .pg-calendario .btn-spinner-modal {
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: calendario-preloaderSpin 0.75s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .pg-calendario .btn-modal-confirm:not(.is-danger) .btn-spinner-modal {
+            border-color: rgba(6, 8, 12, 0.25);
+            border-top-color: #06080c;
+        }
+
+        /* Toast Flotante Glassmorphic */
+        .pg-calendario .glass-toast-wrap {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            z-index: 100000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pg-calendario .glass-toast-wrap.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .pg-calendario .glass-toast {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px 10px 14px;
+            background: rgba(14, 18, 27, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(157, 243, 255, 0.25);
+            border-radius: 999px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(157, 243, 255, 0.15);
+        }
+
+        .pg-calendario .glass-toast-icon {
+            width: 20px;
+            height: 20px;
+            color: #7cffb8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pg-calendario .glass-toast-icon.is-danger { color: #ff4757; }
+        .pg-calendario .glass-toast-icon.is-info { color: #9df3ff; }
+
+        .pg-calendario .glass-toast-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .pg-calendario .glass-toast-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.1px;
+            white-space: nowrap;
+        }
+
+        /* ── PUBLICIDAD / SPONSOR DARK GLASSMORPHIC ── */
+        .pg-calendario .pt-ad-container {
+            width: 100%;
+            margin: 8px 0 2px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pg-calendario .pt-ad-card {
+            width: 100%;
+            background: rgba(24, 26, 31, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-card, 26px);
+            padding: 10px 12px 4px 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .pg-calendario .pt-ad-card:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(28, 31, 38, 0.85);
+        }
+
+        .pg-calendario .pt-ad-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pg-calendario .pt-ad-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted, #585d68);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .pg-calendario .pt-ad-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--text-muted, #585d68);
+            opacity: 0.7;
+        }
+
+        .pg-calendario .pt-ad-provider {
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .pg-calendario .pt-ad-slot-wrapper {
+            width: 100%;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: var(--radius-inner, 18px);
+        }
+
+        .pg-calendario .pt-ad-slot-wrapper iframe,
+        .pg-calendario .pt-ad-slot-wrapper img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* ── PANTALLA DE CARGA GLOBAL (DARK GLASSMORPHIC) ── */
+        .pg-calendario .app-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #0c0d10;
+            /* Por debajo del header (100), la barra lateral (120) y el menú inferior (1000): la carga se ve detrás de ellos. */
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+
+        .pg-calendario .app-preloader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pg-calendario .preloader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .pg-calendario .preloader-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .pg-calendario .preloader-logo-ring {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pg-calendario .preloader-spinner-svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            animation: calendario-preloaderSpin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+
+        .pg-calendario .preloader-circle-bg {
+            stroke: rgba(255, 255, 255, 0.08);
+        }
+
+        .pg-calendario .preloader-circle-spin {
+            stroke: #ffffff;
+            stroke-linecap: round;
+            stroke-dasharray: 75, 200;
+            stroke-dashoffset: 0;
+            animation: calendario-preloaderDash 1.2s ease-in-out infinite;
+        }
+
+        .pg-calendario .preloader-text-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pg-calendario .preloader-app-name {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            color: #ffffff;
+        }
+
+        .pg-calendario .preloader-subtext {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.2px;
+        }
+
+        @keyframes calendario-preloaderSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes calendario-preloaderDash {
+            0% { stroke-dasharray: 10, 200; stroke-dashoffset: 0; }
+            50% { stroke-dasharray: 70, 200; stroke-dashoffset: -35; }
+            100% { stroke-dasharray: 70, 200; stroke-dashoffset: -125; }
+        }
+
+        /* ── RESPONSIVIDAD PARA PANTALLAS MÓVILES COMPACTAS ── */
+        @media (max-width: 480px) {
+            .pg-calendario .app-container {
+                padding: 14px 14px calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px)) 14px;
+            }
+
+            .pg-calendario .app-header {
+                margin: -14px -14px 0 -14px;
+                padding: calc(12px + env(safe-area-inset-top, 6px)) 14px 12px 14px;
+            }
+
+            .pg-calendario .header-title {
+                font-size: 28px;
+            }
+
+            .pg-calendario .cal-card {
+                padding: 16px 12px;
+                gap: 12px;
+            }
+
+            .pg-calendario .cal-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .pg-calendario .cal-month-title {
+                font-size: 19px;
+            }
+
+            .pg-calendario .cal-month-year {
+                font-size: 14px;
+            }
+
+            .pg-calendario .cal-today-pill {
+                padding: 4px 10px;
+                font-size: 11px;
+            }
+
+            .pg-calendario .cal-nav-btn {
+                width: 32px;
+                height: 32px;
+            }
+
+            .pg-calendario .cal-grid {
+                gap: 4px;
+            }
+
+            .pg-calendario .cal-day-cell {
+                border-radius: 11px;
+            }
+
+            .pg-calendario .cal-day-num {
+                font-size: 13px;
+            }
+
+            .pg-calendario .cal-month-quick-stats {
+                gap: 8px;
+            }
+
+            .pg-calendario .cal-quick-stat-card {
+                padding: 10px 10px;
+                gap: 8px;
+            }
+
+            .pg-calendario .cal-quick-stat-icon {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+            }
+
+            .pg-calendario .cal-quick-stat-icon svg {
+                width: 17px;
+                height: 17px;
+            }
+
+            .pg-calendario .cal-quick-stat-val {
+                font-size: 15.5px;
+            }
+
+            .pg-calendario .cal-quick-stat-lbl {
+                font-size: 10.5px;
+            }
+
+            .pg-calendario .stats-kpi-grid {
+                gap: 8px;
+            }
+
+            .pg-calendario .stats-kpi-card {
+                padding: 14px 12px;
+            }
+
+            .pg-calendario .stats-kpi-val {
+                font-size: 20px;
+            }
+        }
+
+        /* ── WORKSPACES RESPONSIVOS (MÓVIL -> DESKTOP >= 1024px) ── */
+        .pg-calendario .calendar-desktop-workspace,
+        .pg-calendario .calendar-col-left,
+        .pg-calendario .calendar-col-right,
+        .pg-calendario .stats-desktop-workspace,
+        .pg-calendario .stats-col-main,
+        .pg-calendario .stats-col-side {
+            display: contents;
+        }
+
+        @media (min-width: 1024px) {
+            .pg-calendario .calendar-desktop-workspace {
+                display: grid;
+                grid-template-columns: minmax(380px, 520px) minmax(260px, 1fr);
+                gap: 28px;
+                align-items: start;
+                width: 100%;
+            }
+
+            .pg-calendario .calendar-col-left,
+            .pg-calendario .calendar-col-right {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+            }
+
+            .pg-calendario .cal-card {
+                border-radius: 24px;
+                padding: 22px 20px;
+                gap: 16px;
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            .pg-calendario .cal-quick-stat-card {
+                border-radius: 20px;
+                padding: 16px 18px;
+                gap: 14px;
+                transition: all 0.2s ease;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+            }
+
+            .pg-calendario .cal-quick-stat-card:hover {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: var(--bg-card-elevated);
+                transform: translateY(-2px);
+            }
+
+            .pg-calendario .cal-quick-stat-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 14px;
+            }
+
+            .pg-calendario .cal-activity-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border-card);
+                border-radius: 22px;
+                padding: 22px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .pg-calendario .cal-activity-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .pg-calendario .cal-activity-tag {
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                color: var(--accent);
+            }
+
+            .pg-calendario .cal-activity-badge {
+                font-size: 11.5px;
+                font-weight: 700;
+                color: var(--accent-green);
+                background: rgba(46, 213, 115, 0.12);
+                padding: 4px 10px;
+                border-radius: var(--radius-pill);
+                border: 1px solid rgba(46, 213, 115, 0.22);
+            }
+
+            .pg-calendario .cal-activity-title {
+                font-size: 18px;
+                font-weight: 800;
+                color: #ffffff;
+                letter-spacing: -0.3px;
+                margin: 4px 0 0 0;
+            }
+
+            .pg-calendario .cal-activity-desc {
+                font-size: 13px;
+                color: var(--text-secondary);
+                line-height: 1.5;
+                margin: 0;
+            }
+
+            .pg-calendario .cal-activity-legend {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .pg-calendario .cal-legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+
+            .pg-calendario .cal-legend-dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+
+            .pg-calendario .cal-legend-dot.has-workout {
+                background: var(--accent);
+                box-shadow: 0 0 8px rgba(157, 243, 255, 0.7);
+            }
+
+            .pg-calendario .cal-legend-dot.is-today {
+                background: transparent;
+                border: 2px solid var(--accent);
+            }
+
+            .pg-calendario .cal-legend-dot.is-rest {
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .pg-calendario .stats-kpi-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+                margin-bottom: 24px;
+            }
+
+            .pg-calendario .stats-kpi-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 20px 18px;
+                gap: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .pg-calendario .stats-kpi-card:hover {
+                transform: translateY(-2px);
+                border-color: rgba(157, 243, 255, 0.22);
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(157, 243, 255, 0.06);
+            }
+
+            .pg-calendario .stats-kpi-badge {
+                width: 32px;
+                height: 32px;
+                border-radius: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .pg-calendario .stats-kpi-badge.is-cal {
+                background: rgba(255, 107, 0, 0.12);
+                border-color: rgba(255, 107, 0, 0.25);
+                color: #ff8c38;
+            }
+
+            .pg-calendario .stats-kpi-badge.is-time {
+                background: rgba(157, 243, 255, 0.12);
+                border-color: rgba(157, 243, 255, 0.25);
+                color: #9df3ff;
+            }
+
+            .pg-calendario .stats-kpi-badge.is-days {
+                background: rgba(56, 225, 166, 0.12);
+                border-color: rgba(56, 225, 166, 0.25);
+                color: #38e1a6;
+            }
+
+            .pg-calendario .stats-kpi-badge.is-streak {
+                background: rgba(255, 68, 102, 0.12);
+                border-color: rgba(255, 68, 102, 0.25);
+                color: #ff5277;
+            }
+
+            .pg-calendario .stats-desktop-workspace {
+                display: grid;
+                grid-template-columns: 1.55fr 1fr;
+                gap: 20px;
+                align-items: start;
+            }
+
+            .pg-calendario .stats-col-main,
+            .pg-calendario .stats-col-side {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .pg-calendario .chart-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 22px 24px;
+                gap: 16px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+                transition: border-color 0.25s ease;
+            }
+
+            .pg-calendario .chart-card:hover {
+                border-color: rgba(157, 243, 255, 0.2);
+            }
+
+            .pg-calendario .chart-card-desc {
+                font-size: 12.5px;
+                color: var(--text-secondary);
+                margin-top: 2px;
+            }
+
+            .pg-calendario .chart-canvas-wrap--bar {
+                height: 270px;
+                min-height: 250px;
+            }
+
+            .pg-calendario .chart-canvas-wrap--donut {
+                height: 210px;
+                max-width: 210px;
+                margin: 0 auto;
+            }
+
+            .pg-calendario .donut-legend-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 18px;
+                margin-top: 4px;
+            }
+
+            .pg-calendario .donut-legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--text-secondary);
+            }
+
+            .pg-calendario .donut-legend-dot {
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+            }
+
+            .pg-calendario .donut-legend-dot.is-active {
+                background: var(--accent);
+                box-shadow: 0 0 8px rgba(157, 243, 255, 0.6);
+            }
+
+            .pg-calendario .donut-legend-dot.is-rest {
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .pg-calendario .stats-insights-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .pg-calendario .stats-insights-header {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .pg-calendario .stats-insights-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                background: rgba(157, 243, 255, 0.08);
+                border: 1px solid rgba(157, 243, 255, 0.22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--accent);
+                flex-shrink: 0;
+            }
+
+            .pg-calendario .stats-insights-title {
+                font-size: 15px;
+                font-weight: 800;
+                color: #ffffff;
+                letter-spacing: -0.3px;
+            }
+
+            .pg-calendario .stats-insights-desc {
+                font-size: 12.5px;
+                color: var(--text-secondary);
+                margin-top: 2px;
+            }
+
+            .pg-calendario .stats-insights-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin-top: 4px;
+            }
+
+            .pg-calendario .stats-insight-pill {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 14px;
+                padding: 12px 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .pg-calendario .stats-insight-pill-label {
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+            }
+
+            .pg-calendario .stats-insight-pill-val {
+                font-size: 13.5px;
+                font-weight: 800;
+                color: #ffffff;
+            }
+
+            .pg-calendario .metrics-list-card {
+                background: rgba(18, 20, 29, 0.7);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                padding: 22px 24px;
+                gap: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+
+            .pg-calendario .metrics-header-wrap {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 4px;
+            }
+
+            .pg-calendario .metrics-badge-pro {
+                font-size: 11px;
+                font-weight: 800;
+                color: var(--accent);
+                background: rgba(157, 243, 255, 0.1);
+                border: 1px solid rgba(157, 243, 255, 0.2);
+                padding: 2px 8px;
+                border-radius: var(--radius-pill);
+                letter-spacing: 0.4px;
+            }
+
+            .pg-calendario .metric-row {
+                padding: 11px 0;
+            }
+
+            .pg-calendario .modal-sheet-backdrop {
+                background: rgba(0, 0, 0, 0.76);
+                align-items: center;
+                padding: 24px;
+            }
+
+            .pg-calendario .modal-sheet-panel {
+                max-width: 780px;
+                border-radius: 28px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                padding: 28px 32px;
+                gap: 18px;
+                box-shadow: 0 28px 80px rgba(0, 0, 0, 0.96), 0 0 35px rgba(157, 243, 255, 0.05);
+                transform: scale(0.96);
+                max-height: 86vh;
+            }
+
+            .pg-calendario .modal-sheet-backdrop.is-open .modal-sheet-panel {
+                transform: scale(1);
+            }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1140px) {
+            .pg-calendario .calendar-desktop-workspace,
+            .pg-calendario .stats-desktop-workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .pg-calendario .stats-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pg-calendario .stats-insights-grid {
+                grid-template-columns: 1fr;
+            }
+        }

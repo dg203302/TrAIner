@@ -9,3 +9,8 @@ archivos_viejos
 /en
 /sitemap.xml
 /robots.txt
+
+# SPA (app/): build y borradores de la herramienta de migración
+/app/dist
+/app/node_modules
+/app/tools/out

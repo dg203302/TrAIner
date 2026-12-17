@@ -903,7 +903,7 @@
 
         <div class="navbar-actions">
             <span data-lang-switch></span>
-            <a href="/Templates/creacionCuen/loginGoogle.html" class="btn-header-cta" data-i18n-en="Get started!">
+            <a href="/app/login" class="btn-header-cta" data-i18n-en="Get started!">
                 ¡Empecemos!
             </a>
         </div>
@@ -1210,7 +1210,7 @@
                 Inicia sesión con Google en segundos y deja que la IA configure tu plan de entrenamiento y nutrición a
                 medida.
             </p>
-            <a href="/Templates/creacionCuen/loginGoogle.html" class="btn-cta-big" data-i18n-en="Get started now">
+            <a href="/app/login" class="btn-cta-big" data-i18n-en="Get started now">
                 <span data-i18n-en="Get started now">Empezar ahora</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path d="M5 12h14"></path>
@@ -1256,7 +1256,7 @@
             try {
                 const { data: { session } } = await supabase.auth.getSession();
                 if (session && session.user) {
-                    window.location.href = "/Templates/dashboard.html";
+                    window.location.href = "/app/";
                 }
             } catch (err) {
                 console.warn("Aviso comprobando sesión previa:", err);
