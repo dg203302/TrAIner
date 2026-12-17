@@ -8,7 +8,7 @@ import { useSession, type Perfil as PerfilT } from "../../store/session";
 import { AppHeader } from "../../shell/Shell";
 import { dialogs } from "../../ui/Dialogs";
 import { DrumPicker, drumAltura, drumNacimiento, drumPeso, type DrumConfig } from "../../ui/DrumPicker";
-import { FondoSwitch, GlassSwitch, glassActivo } from "../../ui/Glass";
+import { GlassSwitch } from "../../ui/Glass";
 import { LangSwitch } from "../../ui/LangSwitch";
 import "./perfil.css";
 
@@ -18,7 +18,6 @@ export default function Perfil() {
 	const navigate = useNavigate();
 	const { user, nombre, avatar, perfil, setPerfil } = useSession();
 	const [drum, setDrum] = useState<DrumConfig | null>(null);
-	const glassOn = glassActivo();
 	const imc = perfil ? imcInfo(perfil.peso, perfil.altura, t) : null;
 
 	// Guarda en Supabase y en la edge function, igual que subirCambiosPerfil() de la plantilla.
@@ -258,15 +257,6 @@ export default function Perfil() {
                 </div>
                 <GlassSwitch />
               </div>
-              {glassOn && <div style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: "14px", paddingTop: "14px", borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
-                <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                  <span style={{ fontSize: "14.5px", fontWeight: "700", color: "#ffffff" }}>{t("Fondo animado", "Animated background")}</span>
-                  <span style={{ fontSize: "12.5px", color: "var(--text-secondary)" }}>
-                    {t("Desactivalo para ahorrar batería", "Turn it off to save battery")}
-                  </span>
-                </div>
-                <FondoSwitch />
-              </div>}
             </div>
           </section>
           {/* IDIOMA */}

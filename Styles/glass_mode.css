@@ -15,34 +15,6 @@ html.pt-glass {
 	--pt-glass-inner-dark: rgb(4 8 14 / 0.26);
 }
 
-html.pt-glass body {
-	background: transparent !important;
-}
-
-/* ── Fondo ── */
-#pt-glass-bg {
-	position: fixed !important;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	overflow: hidden;
-	background:
-		radial-gradient(60% 45% at 15% 10%, rgb(157 243 255 / 0.16), transparent 70%),
-		radial-gradient(55% 40% at 90% 30%, rgb(71 198 255 / 0.14), transparent 70%),
-		radial-gradient(60% 45% at 40% 95%, rgb(122 217 255 / 0.1), transparent 70%),
-		linear-gradient(#07121a, #04080c);
-}
-
-/* Velo sobre las burbujas: el texto que queda directo sobre el fondo se sigue leyendo bien. */
-#pt-glass-bg::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background: rgb(5 6 10 / 0.38);
-	pointer-events: none;
-}
-
 /* ── Superficies detectadas ── */
 html.pt-glass .pt-gc {
 	background-color: transparent !important;

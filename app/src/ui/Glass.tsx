@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useT } from "../i18n";
 import { LS, lsGet, lsSet } from "../lib/ls";
 
@@ -35,26 +34,5 @@ export function GlassSwitch() {
 				Glass
 			</button>
 		</div>
-	);
-}
-
-/** Fondo animado de burbujas (solo modo Glass). Se aplica al recargar. */
-export function FondoSwitch() {
-	const t = useT();
-	const [on, setOn] = useState(lsGet(LS.glassFondo) !== "0");
-	return (
-		<label className="pt-bg-toggle">
-			<input
-				type="checkbox"
-				role="switch"
-				checked={on}
-				aria-label={t("Fondo animado", "Animated background")}
-				onChange={(e) => {
-					setOn(e.target.checked);
-					lsSet(LS.glassFondo, e.target.checked ? null : "0");
-					location.reload();
-				}}
-			/>
-		</label>
 	);
 }

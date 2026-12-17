@@ -18,7 +18,6 @@ export const LS = {
 	dias: "Dias_cale",
 	chat: "pt_chatbot_history",
 	estilo: "pt_estilo",
-	glassFondo: "pt_glass_fondo",
 	novedadesVistas: "pt_novedades_vistas",
 } as const;
 

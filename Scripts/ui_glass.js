@@ -4,7 +4,7 @@
    - Tarjetas: se detectan por su fondo oscuro y se vuelven vidrio (pt-gs) o vidrio interno (pt-gi).
    - Barra de navegación y botones del header: vidrio líquido con refracción (solo Chromium; si no, esmerilado).
    - <select>: glassSelect. Ventanas de PTBottomSheet: glassExpand (ver ui_bottom_sheet.js).
-   - Fondo: glassBubbles con la paleta de TrAIner.
+   - Sin fondo propio: el vidrio queda sobre el fondo oscuro de la app.
    - Selector en Configuración: cualquier elemento con [data-glass-switch].
    Expone window.PTGlass.
 */
@@ -12,9 +12,8 @@
 	"use strict";
 
 	const KEY = "pt_estilo"; // "glass" | (vacío = clásico)
-	const BG_KEY = "pt_glass_fondo"; // "0" = fondo quieto
 	const VENDOR = "/Scripts/vendor/webglassfx-0.5.0/";
-	const CSS_VER = "3";
+	const CSS_VER = "4";
 
 	const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 	const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
@@ -24,7 +23,6 @@
 
 	const root = document.documentElement;
 	const isOn = read(KEY) === "glass";
-	const bgAnimated = read(BG_KEY) !== "0";
 	const mq = (q) => { try { return window.matchMedia(q).matches; } catch { return false; } };
 
 	const isEn = () => { try { return window.UIIdioma?.getIdioma?.() === "en"; } catch { return false; } };
@@ -205,37 +203,6 @@
 		pick("select").forEach(upgradeSelect);
 	};
 
-	// ── 5. Fondo de burbujas ──
-	let bubbles = null;
-	const mountBackground = () => {
-		const L = lib();
-		if (document.getElementById("pt-glass-bg")) return;
-		const bg = document.createElement("div");
-		bg.id = "pt-glass-bg";
-		bg.setAttribute("aria-hidden", "true");
-		document.body.prepend(bg);
-		if (!L || typeof L.glassBubbles !== "function") return; // queda el degradado de CSS
-		try {
-			const small = window.innerWidth < 768;
-			bubbles = L.glassBubbles(bg, {
-				// Solo celestes, en tonos del acento de TrAIner.
-				palette: {
-					background: ["#07121a", "#04080c"],
-					colors: ["#9df3ff", "#6fe3ff", "#c4faff", "#47c6ff", "#7ad9ff"],
-				},
-				count: small ? 14 : 22,
-				speed: 0.45,
-				parallax: small ? 0.6 : 0.9,
-				size: small ? 1.15 : 1,
-			});
-			if (!bgAnimated) bubbles.pause?.();
-			document.addEventListener("visibilitychange", () => {
-				if (!bubbles || !bgAnimated) return;
-				if (document.hidden) bubbles.pause?.(); else bubbles.play?.();
-			});
-		} catch (e) { console.warn("[PTGlass] glassBubbles", e); }
-	};
-
 	// ── 6. Hojas flotantes: crecen desde el punto tocado (como glassExpand) ──
 	// El último toque queda en variables de :root; glass_mode.css calcula con ellas el origen y la
 	// inclinación de cada hoja. Se guarda en el pointerdown, antes de que la hoja se abra, para que el
@@ -268,7 +235,6 @@
 		}).observe(document.body, { childList: true, subtree: true });
 
 		const L = await libReady;
-		mountBackground();
 		if (L) {
 			root.classList.add("pt-glass-lib");
 			upgradeComponents(document.body);
@@ -303,18 +269,7 @@
 	const mountSwitch = (container) => {
 		injectSwitchStyles();
 		const kind = container.getAttribute("data-glass-switch") || "style";
-		if (kind === "background") {
-			const label = document.createElement("label");
-			label.className = "pt-bg-toggle";
-			label.innerHTML = `<input type="checkbox" role="switch" ${bgAnimated ? "checked" : ""} aria-label="${T("Fondo animado", "Animated background")}">`;
-			const input = label.querySelector("input");
-			input.addEventListener("change", () => {
-				write(BG_KEY, input.checked ? null : "0");
-				if (bubbles) { if (input.checked) bubbles.play?.(); else bubbles.pause?.(); }
-			});
-			container.appendChild(label);
-			return;
-		}
+		if (kind === "background") return; // el fondo de burbujas se quitó
 		const wrap = document.createElement("div");
 		wrap.className = "pt-style-switch";
 		wrap.setAttribute("role", "group");
