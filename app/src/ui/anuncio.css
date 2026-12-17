@@ -1,0 +1,78 @@
+/* Port de Styles/anuncio_fijo.css. Los selectores llevan [class^="pg-"] para ganarle a los
+   estilos de cada pantalla (.pg-x .pt-ad-*), que en las plantillas eran de menor prioridad.
+   El tamaño del banner y su escala los fija Anuncio.tsx. */
+
+@media (max-width: 1023px) {
+	:root {
+		--pt-ad-bottom: calc(16px + 64px + 10px + env(safe-area-inset-bottom, 12px));
+		--pt-ad-h: 78px;
+	}
+
+	body [class^="pg-"] .pt-ad-container {
+		position: fixed;
+		left: 50%;
+		bottom: var(--pt-ad-bottom);
+		transform: translateX(-50%);
+		width: calc(100% - 36px);
+		max-width: 380px;
+		margin: 0;
+		z-index: 80;
+		pointer-events: none;
+	}
+
+	body [class^="pg-"] .pt-ad-card {
+		pointer-events: auto;
+		padding: 5px 10px 6px;
+		gap: 2px;
+		border-radius: 24px;
+		background: rgba(22, 25, 31, 0.86);
+		border: 1px solid rgba(255, 255, 255, 0.08);
+		box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03);
+	}
+
+	body [class^="pg-"] .pt-ad-header {
+		padding-bottom: 2px;
+		border-bottom: none;
+	}
+
+	body [class^="pg-"] .pt-ad-tag { font-size: 9px; letter-spacing: 0.7px; }
+	body [class^="pg-"] .pt-ad-provider { font-size: 8.5px; }
+
+	body [class^="pg-"] .pt-ad-slot-wrapper {
+		border-radius: 14px;
+		overflow: hidden;
+	}
+
+	body.has-fixed-ad [class^="pg-"] .app-container {
+		padding-bottom: calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px) + var(--pt-ad-h) + 12px);
+	}
+
+	/* Variante en el header: ocupa el hueco entre el título y los botones. */
+	html.pt-ad-in-header body [class^="pg-"] .pt-ad-container {
+		top: var(--pt-adh-top, 8px);
+		bottom: auto;
+		left: var(--pt-adh-left, 50%);
+		width: var(--pt-adh-w, 160px);
+		max-width: none;
+		transform: none;
+		z-index: 101;
+	}
+
+	html.pt-ad-in-header body [class^="pg-"] .pt-ad-card {
+		padding: 0;
+		gap: 0;
+		border-radius: 8px;
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	html.pt-ad-in-header body [class^="pg-"] .pt-ad-header { display: none; }
+	html.pt-ad-in-header body [class^="pg-"] .pt-ad-slot-wrapper { border-radius: 8px; }
+
+	html.pt-ad-in-header body.has-fixed-ad [class^="pg-"] .app-container {
+		padding-bottom: calc(var(--nav-height, 78px) + 36px + env(safe-area-inset-bottom, 20px));
+	}
+}

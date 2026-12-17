@@ -86,7 +86,7 @@ async function verificarUsuario() {
                     tLang("Comencemos configurando tu perfil...", "Let's configure your profile...")
                 );
 
-                window.location.href = "/Templates/creacionCuen/datosUnuevo.html";
+                window.location.href = "/app/bienvenida";
                 return;
             }
 
@@ -132,8 +132,8 @@ async function verificarUsuario() {
                 tLang("Ingresando a tu panel de entrenamiento...", "Entering your workout dashboard...")
             );
 
-            // Redirigir al Dashboard unificado responsivo
-            window.location.href = "/Templates/dashboard.html";
+            // Redirigir a la app (SPA de React en /app/)
+            window.location.href = "/app/";
             return;
 
         } else {

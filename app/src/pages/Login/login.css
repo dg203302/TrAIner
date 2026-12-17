@@ -1,0 +1,352 @@
+/* Generado desde loginGoogle.html con tools/extract.mjs y luego ajustado a mano. */
+.pg-login {
+            --bg-black: #0c0d10;
+            --bg-card: #181a1f;
+            --bg-card-elevated: #20232a;
+            --bg-card-subtle: #14161a;
+            --text-primary: #ffffff;
+            --text-secondary: #8a909a;
+            --text-muted: #585d68;
+            --accent: #9df3ff;
+            --accent-glow: rgba(157, 243, 255, 0.15);
+            --accent-purple: #6b52ff;
+            --border-card: rgba(255, 255, 255, 0.07);
+            --border-card-hover: rgba(255, 255, 255, 0.16);
+            --radius-card: 26px;
+            --radius-inner: 18px;
+            --radius-pill: 999px;
+        }
+
+        :where(.pg-login *) {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        .pg-login {
+            background-color: var(--bg-black);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 24px 16px 40px;
+            position: relative;
+        }
+
+        /* Efectos de fondo ambiental */
+        .pg-login .ambient-glow-top {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(157, 243, 255, 0.08) 0%, rgba(107, 82, 255, 0.05) 50%, transparent 70%);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Contenedor central responsivo */
+        .pg-login .app-container {
+            width: 100%;
+            max-width: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── CABECERA BRAND ── */
+        .pg-login .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .pg-login .brand-logo-wrap {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(157, 243, 255, 0.15);
+        }
+
+        .pg-login .brand-logo-img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .pg-login .brand-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .pg-login .brand-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: #ffffff;
+        }
+
+        .pg-login .brand-title span {
+            color: var(--accent);
+        }
+
+        .pg-login .brand-subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.2px;
+        }
+
+        /* ── CARD PRINCIPAL DE LOGIN ── */
+        .pg-login .card-login {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 26px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pg-login .card-login::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(157, 243, 255, 0.35) 50%, transparent 100%);
+        }
+
+        .pg-login .login-head {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pg-login .login-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .pg-login .login-desc {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
+
+        /* ── BULLETS DE BENEFICIOS ── */
+        .pg-login .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px 16px;
+            background: var(--bg-card-subtle);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-inner);
+        }
+
+        .pg-login .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.35;
+        }
+
+        .pg-login .benefit-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: rgba(157, 243, 255, 0.12);
+            border: 1px solid rgba(157, 243, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .pg-login .benefit-icon svg {
+            width: 13px;
+            height: 13px;
+            stroke-width: 2.5;
+        }
+
+        /* ── BOTÓN GOOGLE OAUTH PREMIUM ── */
+        .pg-login .btn-google {
+            width: 100%;
+            height: 54px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f1f1f;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(255, 255, 255, 0.12);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pg-login .btn-google:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(255, 255, 255, 0.18);
+        }
+
+        .pg-login .btn-google:active {
+            transform: scale(0.97);
+        }
+
+        .pg-login .btn-google:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .pg-login .google-svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .pg-login .fine-notice {
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ── CARD INFORMATIVA INFERIOR ── */
+        .pg-login .card-info {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--border-card);
+            border-radius: var(--radius-card);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pg-login .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .pg-login .info-header svg {
+            width: 17px;
+            height: 17px;
+            color: var(--accent);
+        }
+
+        .pg-login .info-text {
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .pg-login .info-security-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .pg-login .info-security-pill svg {
+            width: 14px;
+            height: 14px;
+            color: #2ed573;
+            flex-shrink: 0;
+        }
+
+        /* ── BOTÓN FLOTANTE REGRESAR / INICIO ── */
+        .pg-login .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px auto 0;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pg-login .btn-back-home:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.16);
+            transform: translateY(-1px);
+        }
+
+        .pg-login .btn-back-home svg {
+            width: 14px;
+            height: 14px;
+            stroke-width: 2.2;
+        }
+
+        /* Spinner */
+        .pg-login .spinner-google {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+            border-top-color: #1f1f1f;
+            border-radius: 50%;
+            animation: login-spin 0.6s linear infinite;
+        }
+
+        @keyframes login-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }

@@ -1,5 +1,76 @@
 [
     {
+        "id": "2026-12-17-app-mas-rapida",
+        "fecha": "2026-12-17",
+        "icono": "bolt",
+        "etiqueta": {
+            "es": "Rendimiento",
+            "en": "Performance"
+        },
+        "titulo": {
+            "es": "TrAIner ahora vuela 🚀",
+            "en": "TrAIner now flies 🚀"
+        },
+        "resumen": {
+            "es": "Estuve unas semanas rehaciendo la app por dentro y ahora pasar de una sección a otra es instantáneo. Tus planes y tu historial siguen exactamente donde los dejaste.",
+            "en": "I spent a few weeks rebuilding the app from the inside, and now moving between sections is instant. Your plans and history are exactly where you left them."
+        },
+        "intro": {
+            "es": "Hola! Te cuento qué cambié. Antes cada sección de TrAIner era una página aparte que se cargaba de cero cada vez que entrabas, y esa espera me tenía cansado. Así que la reescribí entera para que sea una sola app: carga una vez y después todo responde al toque.",
+            "en": "Hi! Here's what I changed. Each section of TrAIner used to be a separate page that loaded from scratch every time you opened it, and I was tired of that wait. So I rewrote it as a single app: it loads once and then everything responds right away."
+        },
+        "secciones": [
+            {
+                "titulo": {
+                    "es": "Lo que vas a notar",
+                    "en": "What you'll notice"
+                },
+                "items": [
+                    {
+                        "es": "Saltar entre Inicio, Calendario, tu plan de entreno, Alimentación, el Chat y tu Perfil ya no tiene esperas.",
+                        "en": "Jumping between Home, Calendar, your workout plan, Nutrition, Chat and your Profile no longer makes you wait."
+                    },
+                    {
+                        "es": "Tus datos se cargan una sola vez, así que no ves la pantalla de carga en cada sección.",
+                        "en": "Your data loads just once, so you don't see a loading screen in every section."
+                    },
+                    {
+                        "es": "La app arranca más liviana: cada sección baja solo lo que necesita.",
+                        "en": "The app starts lighter: each section only downloads what it needs."
+                    },
+                    {
+                        "es": "Si cambiás el idioma, se aplica al instante.",
+                        "en": "If you switch the language, it applies instantly."
+                    }
+                ]
+            },
+            {
+                "titulo": {
+                    "es": "Lo que no toqué",
+                    "en": "What I didn't touch"
+                },
+                "items": [
+                    {
+                        "es": "Tu cuenta, tus planes, tus entrenos registrados y tus charlas con el chat siguen igual.",
+                        "en": "Your account, plans, logged workouts and chats are all still there."
+                    },
+                    {
+                        "es": "El diseño es el mismo que ya conocés, modo Glass incluido.",
+                        "en": "The design is the one you already know, Glass mode included."
+                    },
+                    {
+                        "es": "Si tenés la app instalada o alguna sección guardada, se abre la versión nueva sola. No tenés que hacer nada.",
+                        "en": "If you installed the app or saved a section, the new version opens on its own. You don't need to do anything."
+                    },
+                    {
+                        "es": "Si algo no anda como antes, avisame y lo arreglo.",
+                        "en": "If something doesn't work like before, let me know and I'll fix it."
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "id": "2026-12-08-modo-glass",
         "fecha": "2026-12-08",
         "icono": "sparkle",

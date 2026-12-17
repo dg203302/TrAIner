@@ -7,8 +7,8 @@ const ROOT = path.join(__dirname, "..");
 
 const FILES = [
 	"index.html", "indice_renovado.html", "privacy.html",
-	...["calendario_renov", "chatbot", "config", "dashboard", "plan_alimentacion", "plan_entreno"].map((n) => `Templates/${n}.html`),
-	"Templates/creacionCuen/datosUnuevo.html", "Templates/creacionCuen/loginGoogle.html",
+	...["calendario_renov", "chatbot", "config", "dashboard", "plan_alimentacion", "plan_entreno"].map((n) => `legacy_plantillas/${n}.html`),
+	"legacy_plantillas/creacionCuen/datosUnuevo.html", "legacy_plantillas/creacionCuen/loginGoogle.html",
 	"Scripts/script_calendario.js", "Scripts/Alimentacion.js", "Scripts/sele_pesos.js", "Scripts/verifi_usu_n.js",
 	"Scripts/logout.js", "Scripts/login_google.js", "Scripts/ui_bottom_sheet.js", "Scripts/backToTop.js",
 ];

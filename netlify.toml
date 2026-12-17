@@ -1,6 +1,7 @@
 [build]
   publish = "."
-  command = "node scripts_datos/generar_paginas_seo.js"
+  # Páginas SEO + build de la SPA de app/ (sale en app/dist y se sirve en /app/ con las reglas del final)
+  command = "node scripts_datos/generar_paginas_seo.js && npm --prefix app ci && npm --prefix app run build"
 
 [dev]
   publish = "."
@@ -62,70 +63,114 @@
   path = "/IA_chatbot"
   method = "POST"
 
-# Redirecciones permanentes desde las antiguas plantillas desktop y rutas legacy hacia las plantillas responsivas unificadas
+# ── UI vieja → SPA ──
+# Las plantillas HTML se archivaron en legacy_plantillas/ (no se publican: redirigen a la SPA).
+# Sus direcciones (favoritos, accesos directos de la PWA, enlaces viejos) llevan a la misma pantalla en /app/.
+[[redirects]]
+  from = "/Templates/dashboard.html"
+  to = "/app/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/plan_entreno.html"
+  to = "/app/entreno"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/plan_alimentacion.html"
+  to = "/app/alimentacion"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/calendario_renov.html"
+  to = "/app/calendario"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/chatbot.html"
+  to = "/app/chat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/config.html"
+  to = "/app/perfil"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/creacionCuen/loginGoogle.html"
+  to = "/app/login"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/creacionCuen/datosUnuevo.html"
+  to = "/app/bienvenida"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/dashboard_desktop.html"
-  to = "/Templates/dashboard.html"
+  to = "/app/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/calendario_renov_desktop.html"
-  to = "/Templates/calendario_renov.html"
+  to = "/app/calendario"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/plan_entreno_desktop.html"
-  to = "/Templates/plan_entreno.html"
+  to = "/app/entreno"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/plan_alimentacion_desktop.html"
-  to = "/Templates/plan_alimentacion.html"
+  to = "/app/alimentacion"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/chatbot_desktop.html"
-  to = "/Templates/chatbot.html"
+  to = "/app/chat"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/config_desktop.html"
-  to = "/Templates/config.html"
+  to = "/app/perfil"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/creacionCuen_desktop/loginGoogle_desktop.html"
-  to = "/Templates/creacionCuen/loginGoogle.html"
+  to = "/app/login"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates_Pantalla_Ancha/creacionCuen_desktop/datosUnuevo_desktop.html"
-  to = "/Templates/creacionCuen/datosUnuevo.html"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/Templates/templates_nuevas/*"
-  to = "/Templates/:splat"
+  to = "/app/bienvenida"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates/Inicio/Dashboard.html"
-  to = "/Templates/dashboard.html"
+  to = "/app/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates/Inicio/calendario.html"
-  to = "/Templates/calendario_renov.html"
+  to = "/app/calendario"
   status = 301
   force = true
 
@@ -137,12 +182,76 @@
 
 [[redirects]]
   from = "/Templates/Creacion_cuenta/login_google.html"
-  to = "/Templates/creacionCuen/loginGoogle.html"
+  to = "/app/login"
   status = 301
   force = true
 
 [[redirects]]
   from = "/Templates/Creacion_cuenta/Edad.html"
-  to = "/Templates/creacionCuen/datosUnuevo.html"
+  to = "/app/bienvenida"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates/*"
+  to = "/app/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/Templates_Pantalla_Ancha/*"
+  to = "/app/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/legacy_plantillas/*"
+  to = "/app/"
+  status = 301
+  force = true
+
+# ── SPA React (app/) ──
+# El código fuente vive en app/ y el build en app/dist; se publica en /app/.
+# force = true porque app/index.html (el de desarrollo) existe y si no taparía al del build.
+# Vite antepone /app/ a las rutas absolutas de index.html (favicon, manifest, ui_glass.js): son los de la raíz.
+[[redirects]]
+  from = "/app/Icons/*"
+  to = "/Icons/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/Scripts/*"
+  to = "/Scripts/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/Styles/*"
+  to = "/Styles/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/manifest.json"
+  to = "/manifest.json"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/assets/*"
+  to = "/app/dist/assets/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app"
+  to = "/app/dist/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/*"
+  to = "/app/dist/index.html"
+  status = 200
   force = true
