@@ -63,6 +63,21 @@
   path = "/IA_chatbot"
   method = "POST"
 
+# ── Eliminación de cuenta (Google Play, Data safety) ──
+# La ficha de Play declaró /templates/config como enlace de eliminación: se sirve la página pública
+# con 200 (sin redirect) para que el verificador de Google no vea un 404.
+[[redirects]]
+  from = "/templates/config"
+  to = "/eliminar-cuenta.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/templates/config.html"
+  to = "/eliminar-cuenta.html"
+  status = 200
+  force = true
+
 # ── UI vieja → SPA ──
 # Las plantillas HTML se archivaron en legacy_plantillas/ (no se publican: redirigen a la SPA).
 # Sus direcciones (favoritos, accesos directos de la PWA, enlaces viejos) llevan a la misma pantalla en /app/.
